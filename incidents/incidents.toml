@@ -71,3 +71,15 @@ earliest_unrecoverable = "The probe proved direct delivery by asserting the abse
 intervention = ["M-020"]
 evidence = "adapters/omp/prompt-assert.ts:13 asserts the string is absent; the same probe run reported spr-direct-edit=true while the extension failed to load."
 notes = "Resolved via M-020 (2026-11-24): paired spr-direct-edit with positive replacement witnesses in adapters/omp/prompt-assert.ts and codified requires_witness schema enforcement in scripts/payload_gate.py."
+
+[[incident]]
+id = "INC-0007"
+date = "2026-12-07"
+title = "Weekly delivery gate caught an unasserted extension load error while swallowing the failing module name"
+edge = "model-grader"
+fault = "grader"
+mode = "verification observability gap"
+earliest_unrecoverable = "scripts/delivery-check.sh matched 'Failed to load extension' in stderr and exited 1 while all 10 mapped prompt assertions reported true, discarding the stderr line that named which unasserted extension failed."
+intervention = ["M-031"]
+evidence = "Scheduled Monday 09:00 run on 2026-12-07 printed delivery: extension failed to load alongside 10/10 ASSERT ...=true lines and halted weekly metrics as designed, without logging the offending module basename."
+notes = "Resolved via M-031 (2026-12-12): scripts/delivery-check.sh now emits path-redacted <ext>/basename lines whenever an extension load error occurs, preserving D-005 home-path hygiene while pinpointing the broken module."

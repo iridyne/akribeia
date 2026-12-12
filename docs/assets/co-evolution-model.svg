@@ -1,0 +1,234 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 880" width="1280" height="880" role="img" aria-label="Akribeia Meta-Level Human-AI Co-Evolution and Epistemic Verification Architecture">
+  <defs>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#58A6FF"/>
+    </marker>
+    <marker id="arr-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#39C5CF"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#3FB950"/>
+    </marker>
+  </defs>
+
+  <!-- Outer Frame -->
+  <rect x="1" y="1" width="1278" height="878" rx="12" fill="#0D1117" stroke="#30363D" stroke-width="1.5"/>
+
+  <!-- Top Header Bar -->
+  <rect x="2" y="2" width="1276" height="48" rx="11" fill="#161B22"/>
+  <rect x="2" y="38" width="1276" height="12" fill="#161B22"/>
+  <line x1="2" y1="50" x2="1278" y2="50" stroke="#30363D" stroke-width="1"/>
+  <circle cx="24" cy="26" r="4.5" fill="#58A6FF"/>
+  <circle cx="40" cy="26" r="4.5" fill="#39C5CF"/>
+  <circle cx="56" cy="26" r="4.5" fill="#3FB950"/>
+  <text x="76" y="31" fill="#F0F6FC" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="700">AKRIBEIA (ἀκρίβεια) · META-LEVEL HUMAN–AI CO-EVOLUTION &amp; EPISTEMIC PROTOTYPE</text>
+  <rect x="868" y="14" width="388" height="24" rx="4" fill="#131D2E" stroke="#388BFD" stroke-width="1"/>
+  <text x="1062" y="30" text-anchor="middle" fill="#79C0FF" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.6" font-weight="600">1,104 SESSIONS · 24.58B TOKENS · ZERO RUNTIME DEPS</text>
+
+  <!-- ==================== ROW 1 (y=66..374, h=308) ==================== -->
+
+  <!-- CARD 1: EPISTEMOLOGICAL AXIOM (x=24..404, w=380, h=308) -->
+  <rect x="24" y="66" width="380" height="308" rx="8" fill="#161B22" stroke="#30363D" stroke-width="1.2"/>
+  <rect x="24" y="66" width="380" height="4" rx="2" fill="#58A6FF"/>
+  <text x="40" y="92" fill="#79C0FF" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.8" font-weight="700">AXIOM · ASYMPTOTIC DUAL FALLIBILITY</text>
+  <text x="40" y="112" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.6" font-weight="700">The Asymptotic Circle &amp; Dual Error</text>
+
+  <!-- Formula box -->
+  <rect x="38" y="124" width="352" height="46" rx="5" fill="#0D1117" stroke="#30363D" stroke-width="1"/>
+  <text x="48" y="143" fill="#56D4DD" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.3" font-weight="700">y_H = y* + ε_H  ·  y_M = y* + ε_M  (|ε| &gt; 0)</text>
+  <text x="48" y="160" fill="#8B949E" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.1">Circle x²+y²=r² is exact in form, never zero-error machined</text>
+
+  <!-- Two failure poles vs convergence -->
+  <rect x="38" y="178" width="352" height="40" rx="5" fill="#2A1215" stroke="#DA3633" stroke-width="1"/>
+  <text x="48" y="194" fill="#FFA198" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.1" font-weight="700">POLE A · Sycophantic Overfit (Assume ε_H = 0)</text>
+  <text x="48" y="210" fill="#C9D1D9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10">Freezes human ASR slips &amp; rapid-click noise into rules</text>
+
+  <rect x="38" y="224" width="352" height="40" rx="5" fill="#2A1215" stroke="#DA3633" stroke-width="1"/>
+  <text x="48" y="240" fill="#FFA198" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.1" font-weight="700">POLE B · Goodhart Proxy Drift (Assume ε_M = 0)</text>
+  <text x="48" y="256" fill="#C9D1D9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10">Optimizes uncalibrated scalars; erodes comprehension</text>
+
+  <rect x="38" y="270" width="352" height="44" rx="5" fill="#0F261A" stroke="#238636" stroke-width="1"/>
+  <text x="48" y="287" fill="#7EE787" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.1" font-weight="700">AKRIBEIA · Shaving Eccentricity by Falsification</text>
+  <text x="48" y="304" fill="#C9D1D9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10">Bidirectional audit + sensitivity bounds + micro-steps</text>
+
+  <text x="40" y="335" fill="#E3B341" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.7" font-weight="700">Context–Bandwidth Trade-Off (Observer Conjugate):</text>
+  <text x="40" y="351" fill="#8B949E" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.8">1-line slice → fast N=20, loses momentum (~5–15% label noise)</text>
+  <text x="40" y="366" fill="#8B949E" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.8">500-turn replay → preserves trajectory, exhausts bandwidth (N→1)</text>
+
+  <!-- Arrow C1 -> C2 -->
+  <line x1="404" y1="220" x2="428" y2="220" stroke="#58A6FF" stroke-width="2" marker-end="url(#arr-blue)"/>
+
+  <!-- CARD 2: DUAL-LAYER CO-CONSTRUCTION & 3 FAULT-LINES (x=432..856, w=424, h=308) -->
+  <rect x="432" y="66" width="424" height="308" rx="8" fill="#161B22" stroke="#30363D" stroke-width="1.2"/>
+  <rect x="432" y="66" width="424" height="4" rx="2" fill="#39C5CF"/>
+  <text x="448" y="92" fill="#56D4DD" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.8" font-weight="700">MODEL · DUAL-LAYER CO-CONSTRUCTION</text>
+  <text x="448" y="112" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.6" font-weight="700">Comprehension-Preserving Autonomy</text>
+
+  <!-- Top Human Sovereignty Band -->
+  <rect x="446" y="124" width="396" height="44" rx="5" fill="#131D2E" stroke="#388BFD" stroke-width="1"/>
+  <text x="458" y="141" fill="#79C0FF" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.2" font-weight="700">HUMAN SOVEREIGNTY (Binding Cognitive Bandwidth)</text>
+  <text x="458" y="158" fill="#C9D1D9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10">Problem Framing · Hard Invariants · Taste Trade-Offs · Final Acceptance</text>
+
+  <!-- Three Structural Fault-Lines -->
+  <rect x="446" y="176" width="126" height="136" rx="5" fill="#0D1117" stroke="#D29922" stroke-width="1"/>
+  <text x="455" y="194" fill="#E3B341" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="700">1. ENTRY FAULT</text>
+  <text x="455" y="211" fill="#E6EDF3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" font-weight="600">Intent &amp; Identity</text>
+  <text x="455" y="229" fill="#8B949E" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.6">• Unfrozen scope:</text>
+  <text x="455" y="243" fill="#8B949E" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.6">  465-turn drift</text>
+  <text x="455" y="261" fill="#8B949E" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.6">• Rootless /tmp:</text>
+  <text x="455" y="275" fill="#FFA198" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="700">  2.16× errors</text>
+  <text x="455" y="295" fill="#7EE787" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.2">→ Freeze scope</text>
+
+  <rect x="581" y="176" width="126" height="136" rx="5" fill="#0D1117" stroke="#39C5CF" stroke-width="1"/>
+  <text x="590" y="194" fill="#56D4DD" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="700">2. IN-FLIGHT</text>
+  <text x="590" y="211" fill="#E6EDF3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" font-weight="600">Entropy &amp; Mux</text>
+  <text x="590" y="229" fill="#8B949E" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.6">• 171-MCP tax:</text>
+  <text x="590" y="243" fill="#FFA198" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="700">  +61.8% Turn-1</text>
+  <text x="590" y="261" fill="#8B949E" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.6">• Esc-abort mixes</text>
+  <text x="590" y="275" fill="#8B949E" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.6">  Append / Halt</text>
+  <text x="590" y="295" fill="#7EE787" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.2">→ 150k &amp; budget</text>
+
+  <rect x="716" y="176" width="126" height="136" rx="5" fill="#0D1117" stroke="#A371F7" stroke-width="1"/>
+  <text x="725" y="194" fill="#D2A8FF" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="700">3. EXIT FAULT</text>
+  <text x="725" y="211" fill="#E6EDF3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10" font-weight="600">Comprehension</text>
+  <text x="725" y="229" fill="#8B949E" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.6">• Hidden ratio:</text>
+  <text x="725" y="243" fill="#FFA198" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="700">  150:1 compress</text>
+  <text x="725" y="261" fill="#8B949E" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.6">• 26k-word mixed</text>
+  <text x="725" y="275" fill="#8B949E" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.6">  audience dump</text>
+  <text x="725" y="295" fill="#7EE787" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.2">→ Dual-track out</text>
+
+  <!-- Bottom Agent Compute Band -->
+  <rect x="446" y="320" width="396" height="44" rx="5" fill="#0F261A" stroke="#238636" stroke-width="1"/>
+  <text x="458" y="337" fill="#7EE787" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.1" font-weight="700">AGENT COMPUTE (L1 Engine: OMP · Claude Code · Codex)</text>
+  <text x="458" y="354" fill="#C9D1D9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10">Repo-as-State Mutation · Multi-Path Exploration · Trace Compression</text>
+
+  <!-- Arrow C2 -> C3 -->
+  <line x1="856" y1="220" x2="880" y2="220" stroke="#3FB950" stroke-width="2" marker-end="url(#arr-green)"/>
+
+  <!-- CARD 3: THREE EPISTEMIC BRAKES (x=884..1256, w=372, h=308) -->
+  <rect x="884" y="66" width="372" height="308" rx="8" fill="#161B22" stroke="#30363D" stroke-width="1.2"/>
+  <rect x="884" y="66" width="372" height="4" rx="2" fill="#3FB950"/>
+  <text x="900" y="92" fill="#7EE787" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.8" font-weight="700">GOVERNANCE · THREE EPISTEMIC BRAKES</text>
+  <text x="900" y="112" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.6" font-weight="700">Stopping Self-Flattering Complexity</text>
+
+  <!-- Brake 1 -->
+  <rect x="898" y="124" width="344" height="74" rx="5" fill="#0D1117" stroke="#238636" stroke-width="1"/>
+  <text x="908" y="142" fill="#7EE787" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.1" font-weight="700">BRAKE 1 · Wire Delivery &amp; Positive Witness</text>
+  <text x="908" y="158" fill="#C9D1D9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.9">• Every negative check mandates requires_witness</text>
+  <text x="908" y="174" fill="#C9D1D9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.9">• Blocks dead-extension false greens &amp; SHA drift</text>
+  <text x="908" y="189" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.2">payload_gate.py · Anthropic / OpenAI / OMP</text>
+
+  <!-- Brake 2 -->
+  <rect x="898" y="206" width="344" height="74" rx="5" fill="#0D1117" stroke="#388BFD" stroke-width="1"/>
+  <text x="908" y="224" fill="#79C0FF" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.1" font-weight="700">BRAKE 2 · N-of-1 Autocorrelation Control</text>
+  <text x="908" y="240" fill="#C9D1D9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.9">• AR(1) ρ=0.7 inflates naive Before/After to 41.6% FP</text>
+  <text x="908" y="256" fill="#C9D1D9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.9">• Seeded Rand-Alt Permutation holds FP at 5.6%</text>
+  <text x="908" y="271" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.2">nof1_power.py · 78.3% power @ N=40 (97.2% @ N=80)</text>
+
+  <!-- Brake 3 -->
+  <rect x="898" y="288" width="344" height="74" rx="5" fill="#0D1117" stroke="#9E6A03" stroke-width="1"/>
+  <text x="908" y="306" fill="#E3B341" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.1" font-weight="700">BRAKE 3 · Deletion-First &amp; Calibrated-Only</text>
+  <text x="908" y="322" fill="#C9D1D9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.9">• Zero hot-path LLM judges; κ &lt; 0.60 barred</text>
+  <text x="908" y="338" fill="#C9D1D9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.9">• Equal evidence favors deletion; losses archived</text>
+  <text x="908" y="353" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.2">audit.py --selftest · 31/31 claim-mapped ledger</text>
+
+  <!-- ==================== ROW 2: 4-STAGE SCIENTIFIC WORKFLOW (y=392..546, h=154) ==================== -->
+  <rect x="24" y="392" width="1232" height="154" rx="8" fill="#161B22" stroke="#30363D" stroke-width="1.2"/>
+  <text x="40" y="416" fill="#D2A8FF" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.8" font-weight="700">NORMATIVE FOUR-STAGE RESEARCH DISCIPLINE · HYPOTHESIS FIRST, MINIMAL INSTRUMENTS SECOND (docs/co-evolution.md §3)</text>
+
+  <!-- Stage I -->
+  <rect x="40" y="430" width="276" height="100" rx="6" fill="#0D1117" stroke="#58A6FF" stroke-width="1"/>
+  <text x="52" y="450" fill="#79C0FF" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.4" font-weight="700">STAGE I · First-Principles Claim</text>
+  <text x="52" y="469" fill="#C9D1D9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.1">Formulate interaction hypothesis,</text>
+  <text x="52" y="485" fill="#C9D1D9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.1">localize edge · fault · mode, and fix</text>
+  <text x="52" y="501" fill="#C9D1D9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.1">metric + explicit falsifier first.</text>
+  <text x="52" y="519" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.3">49 claims · 20 preregistered designs</text>
+
+  <line x1="316" y1="480" x2="342" y2="480" stroke="#58A6FF" stroke-width="2" marker-end="url(#arr-blue)"/>
+
+  <!-- Stage II -->
+  <rect x="346" y="430" width="284" height="100" rx="6" fill="#0D1117" stroke="#39C5CF" stroke-width="1"/>
+  <text x="358" y="450" fill="#56D4DD" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.4" font-weight="700">STAGE II · Corpus &amp; Calibration</text>
+  <text x="358" y="469" fill="#C9D1D9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.1">Mine 1,104 longitudinal traces (OMP +</text>
+  <text x="358" y="485" fill="#C9D1D9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.1">Claude Code) &amp; run blind N=20 human</text>
+  <text x="358" y="501" fill="#C9D1D9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.1">calibration with sensitivity bounds.</text>
+  <text x="358" y="519" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.3">131,687 tool calls · 0 prompts leaked</text>
+
+  <line x1="630" y1="480" x2="656" y2="480" stroke="#39C5CF" stroke-width="2" marker-end="url(#arr-cyan)"/>
+
+  <!-- Stage III -->
+  <rect x="660" y="430" width="276" height="100" rx="6" fill="#0D1117" stroke="#3FB950" stroke-width="1"/>
+  <text x="672" y="450" fill="#7EE787" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.4" font-weight="700">STAGE III · Minimal Instruments</text>
+  <text x="672" y="469" fill="#C9D1D9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.1">Deploy smallest deterministic gate or</text>
+  <text x="672" y="485" fill="#C9D1D9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.1">subtractive harness change; verify</text>
+  <text x="672" y="501" fill="#C9D1D9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.1">live wire delivery before measuring.</text>
+  <text x="672" y="519" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.3">Python 3.12+ stdlib · 31/31 mapped</text>
+
+  <line x1="936" y1="480" x2="962" y2="480" stroke="#3FB950" stroke-width="2" marker-end="url(#arr-green)"/>
+
+  <!-- Stage IV -->
+  <rect x="966" y="430" width="274" height="100" rx="6" fill="#0D1117" stroke="#D29922" stroke-width="1"/>
+  <text x="978" y="450" fill="#E3B341" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.4" font-weight="700">STAGE IV · Evolution &amp; Refutation</text>
+  <text x="978" y="469" fill="#C9D1D9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.1">Evaluate longitudinal movement; log</text>
+  <text x="978" y="485" fill="#C9D1D9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.1">both verified gains and refuted claims</text>
+  <text x="978" y="501" fill="#C9D1D9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10.1">to drive the next Stage I cycle.</text>
+  <text x="978" y="519" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.3">F-001..F-008 · 16 belief updates</text>
+
+  <!-- ==================== ROW 3: GIT-DIFF EMPIRICAL LEDGER (y=564..856, h=292) ==================== -->
+
+  <!-- LEFT: FALSIFIED FOLKLORE (x=24..628, w=604, h=292) -->
+  <rect x="24" y="564" width="604" height="292" rx="8" fill="#161B22" stroke="#DA3633" stroke-width="1.2"/>
+  <rect x="24" y="564" width="604" height="34" rx="7" fill="#2A1215"/>
+  <text x="40" y="586" fill="#FFA198" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.2" font-weight="700">--- FALSIFIED AGENT-TUNING FOLKLORE (reports/falsification-register.md)</text>
+
+  <!-- 5 Red Diff Rows -->
+  <rect x="38" y="608" width="576" height="40" rx="4" fill="#1D1114" stroke="#5A1E23" stroke-width="0.9"/>
+  <text x="48" y="625" fill="#FF7B72" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.2" font-weight="700">- [F-005] Naive Before/After A/B on daily sessions (ρ=0.7, N=40)</text>
+  <text x="48" y="641" fill="#C9D1D9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10">Declares zero-effect changes "significant" 41.6% of the time (8× nominal α=0.05)</text>
+
+  <rect x="38" y="654" width="576" height="40" rx="4" fill="#1D1114" stroke="#5A1E23" stroke-width="0.9"/>
+  <text x="48" y="671" fill="#FF7B72" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.2" font-weight="700">- [F-001/002] "Token-saving" rewriter &amp; global 171-tool MCP mount</text>
+  <text x="48" y="687" fill="#C9D1D9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10">Inflated Turn-1 wire payloads by +9,667 chars and +60,223 chars (+61.8% silent tax)</text>
+
+  <rect x="38" y="700" width="576" height="40" rx="4" fill="#1D1114" stroke="#5A1E23" stroke-width="0.9"/>
+  <text x="48" y="717" fill="#FF7B72" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.2" font-weight="700">- [F-004] Unpaired negative assertion (!payload.includes(marker))</text>
+  <text x="48" y="733" fill="#C9D1D9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10">Passed vacuously when 6 extensions crashed at startup (5/11 rules missing on wire)</text>
+
+  <rect x="38" y="746" width="576" height="40" rx="4" fill="#1D1114" stroke="#5A1E23" stroke-width="0.9"/>
+  <text x="48" y="763" fill="#FF7B72" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.2" font-weight="700">- [F-006/007] Keyword &amp; Esc-abort heuristics as calibrated friction</text>
+  <text x="48" y="779" fill="#C9D1D9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10">EN misses 97.6% cues; blind N=20 κ=0.30 ([0.10, 0.40]): 60% aborts are appends</text>
+
+  <rect x="38" y="792" width="576" height="40" rx="4" fill="#1D1114" stroke="#5A1E23" stroke-width="0.9"/>
+  <text x="48" y="809" fill="#FF7B72" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.2" font-weight="700">- [F-008] Markdown-only prohibition ("never run long tasks in /tmp")</text>
+  <text x="48" y="825" fill="#C9D1D9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10">63.0% ephemeral share persisted post-reset with 2.16× higher errors (9.94% vs 4.60%)</text>
+
+  <text x="40" y="847" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.3">Refuted practices stay preserved in the ledger so future sessions never repeat them.</text>
+
+  <!-- RIGHT: VERIFIED DETERMINISTIC FINDINGS (x=652..1256, w=604, h=292) -->
+  <rect x="652" y="564" width="604" height="292" rx="8" fill="#161B22" stroke="#238636" stroke-width="1.2"/>
+  <rect x="652" y="564" width="604" height="34" rx="7" fill="#0F261A"/>
+  <text x="668" y="586" fill="#7EE787" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.2" font-weight="700">+++ VERIFIED EMPIRICAL &amp; LONGITUDINAL EVIDENCE (1,104 Real Sessions)</text>
+
+  <!-- 5 Green Diff Rows -->
+  <rect x="666" y="608" width="576" height="40" rx="4" fill="#0D1D14" stroke="#1F5129" stroke-width="0.9"/>
+  <text x="676" y="625" fill="#56D364" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.2" font-weight="700">+ [EXP-0016] Seeded Randomized Alternating Paired Permutation (seed=42)</text>
+  <text x="676" y="641" fill="#C9D1D9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10">Restores Type I FP from 41.6% → 5.6% and lifts power from 54.2% → 78.3% (97.2% @ N=80)</text>
+
+  <rect x="666" y="654" width="576" height="40" rx="4" fill="#0D1D14" stroke="#1F5129" stroke-width="0.9"/>
+  <text x="676" y="671" fill="#56D364" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.2" font-weight="700">+ [Stage IV] Deterministic ACI schema alignment (sloppy → hashline)</text>
+  <text x="676" y="687" fill="#C9D1D9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10">Cut file-edit failure rate 8.9× (7.21% → 0.81%), matching Claude Code's 0.82% baseline</text>
+
+  <rect x="666" y="700" width="576" height="40" rx="4" fill="#0D1D14" stroke="#1F5129" stroke-width="0.9"/>
+  <text x="676" y="717" fill="#56D364" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.2" font-weight="700">+ [Stage IV] Subtractive Turn-1 MCP scoping &amp; 150k entropy threshold</text>
+  <text x="676" y="733" fill="#C9D1D9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10">Prompt tokens/completed session dropped -57.1% (28.55M → 12.24M); cache hit 94.06%</text>
+
+  <rect x="666" y="746" width="576" height="40" rx="4" fill="#0D1D14" stroke="#1F5129" stroke-width="0.9"/>
+  <text x="676" y="763" fill="#56D364" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.2" font-weight="700">+ [Stage IV] Context-shake &amp; premature-closure suppression</text>
+  <text x="676" y="779" fill="#C9D1D9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10">Emergency shakes fell -57.4% (17.69% → 7.53%); 0.0% (0/27) ended on raw tool output</text>
+
+  <rect x="666" y="792" width="576" height="40" rx="4" fill="#0D1D14" stroke="#1F5129" stroke-width="0.9"/>
+  <text x="676" y="809" fill="#56D364" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.2" font-weight="700">+ [EXP-0015/17] Fail-closed wire gate + requires_witness guard</text>
+  <text x="676" y="825" fill="#C9D1D9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10">Halted 3/3 degraded Mondays before metric corruption (0 lapses; 20/20 tests &lt;0.3s)</text>
+
+  <text x="668" y="847" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.3">Single-developer N-of-1 corpus; bundled before/after labeled quasi-experimental.</text>
+</svg>

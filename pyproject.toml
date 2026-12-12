@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "akribeia"
-version = "0.3.0"
-description = "Wire-payload gate, trace telemetry, and N-of-1 experiment rig for coding-agent harnesses."
+version = "0.4.0"
+description = "Meta-level human-AI co-evolution ledger, wire-payload gate, trace telemetry, and N-of-1 experiment instruments."
 readme = "README.md"
 requires-python = ">=3.12"
 license = { file = "LICENSE" }

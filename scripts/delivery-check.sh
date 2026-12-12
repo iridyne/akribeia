@@ -15,6 +15,11 @@ STATUS=0
 
 if grep -q 'Failed to load extension' <<<"$OUT"; then
   echo "delivery: extension failed to load"
+  # Emit path-redacted extension identifiers so INC-0007 never hides which module failed.
+  while IFS= read -r line; do
+    redacted="$(sed -E 's#(/[^ :]+)+/([^/: ]+\.(ts|js|mjs))#<ext>/\2#g; s#~(/[^ :]+)+/([^/: ]+\.(ts|js|mjs))#<ext>/\2#g' <<<"$line")"
+    echo "  $redacted"
+  done < <(grep 'Failed to load extension' <<<"$OUT" || true)
   STATUS=1
 fi
 if grep -q 'ASSERT .*=false' <<<"$OUT"; then

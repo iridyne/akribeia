@@ -92,6 +92,14 @@ Not all evidence is equal. The repository uses this order, from strongest to wea
 
 A claim's status records the highest level actually achieved, not the level we hope for. A single session is an incident, not evidence. A benchmark result is not a production result. A framework is not a finding.
 
+### Dual fallibility and sensitivity bounds
+
+Even at the top of the hierarchy, **neither human labels nor deterministic trace proxies are error-free**. Human macro-guidance is directionally informative while containing micro-level noise (ASR slips, rapid-annotation errors when turns are viewed out of full-session context, evolving criteria). Consequently:
+
+- Human calibration labels are audited across a **sensitivity envelope** (e.g., boundary and self-slip adjudications in `EXP-0018`) rather than treated as infallible point estimates.
+- An agent operating under this framework must preserve **independent critical scrutiny** — flagging internal contradictions or boundary anomalies in human inputs instead of sycophantically freezing micro-errors into permanent rules.
+- Alignment is **asymptotic**: falsifying demonstrably harmful or illusory practices narrows the error cone, even though the zero-error optimum remains unreachable in finite samples.
+
 ## 7. What the literature does not settle
 
 These are open questions, not claims:
@@ -105,6 +113,14 @@ These are open questions, not claims:
 
 Each becomes a local hypothesis with a falsifier, or it stays out of the configuration.
 
-## 8. Human–machine co-construction
+## 8. Human–machine co-construction and comprehension-preserving autonomy
 
-The loop is mixed-initiative in Horvitz's sense (LIT-016): the human sets goals, constraints, and the decision to accept a change; the system infers when to act, gathers evidence, and proposes. The repository automates collection, labeling, and drafting. It does not automate acceptance. That boundary is a design decision (D-004), not a temporary limitation.
+The loop is mixed-initiative in Horvitz's sense (LIT-016): the human sets goals, constraints, and the decision to accept a change; the system infers when to act, gathers evidence, and proposes. The repository automates collection, labeling, and drafting. It does not automate acceptance. That boundary is a design decision (`D-014`, superseding `D-004`), not a temporary limitation.
+
+When autonomous runs scale to hundreds of turns per prompt, three meta-level interaction constraints emerge from local longitudinal evidence:
+
+- **Comprehension debt bounds useful autonomy.** High reasoning-to-output compression (`100:1+`) shifts the bottleneck from generation to human mental-model maintenance. Autonomy that outpaces human causal comprehension produces rubber-stamping or multi-turn repair cascades unless entry scope is frozen and exit artifacts separate concise decision views from audit traces (`H-018`).
+- **Linear chat multiplexes distinct feedback intents.** In a streaming chat REPL, pressing abort (`Esc`) followed by a message carries both *corrective negative feedback* and *additive in-flight context appends*. Surface lexical/abort heuristics therefore fail human calibration (`EXP-0018`, `H-016` refuted), showing why interaction channels must be typed rather than inferred from uncalibrated keywords.
+- **Natural-language prohibitions decay under entry inertia.** Document-only bans on high-habit entry behaviors (such as launching multi-turn work in ephemeral `/tmp` directories lacking project identity) fail to achieve structural compliance without an entry-point mechanism (`H-017` refuted).
+
+For the full end-to-end negative-feedback co-evolution framework connecting lived multi-runtime sessions to verification gates and the falsification register, see [`docs/co-evolution.md`](co-evolution.md).

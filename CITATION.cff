@@ -1,10 +1,12 @@
 cff-version: 1.2.0
-title: "Akribeia — Evidence-Gated Agent Harness Research & Verification"
-message: "If you use this work, cite it as below."
+title: "Akribeia — Meta-Level Human–AI Co-Evolution & Epistemic Verification Prototype"
+message: "If you use this research prototype or its ledgers, cite it as below."
 type: software
+version: "0.4.0"
+date-released: "2026-12-12"
 license: MIT
 repository-code: "https://github.com/iridyne/akribeia"
 url: "https://github.com/iridyne/akribeia"
 authors:
   - name: "Iridyne"
-abstract: "Akribeia (Ancient Greek: exactness, strict verification) is a zero-dependency evidence ledger, wire-payload contract gate, heavy-coding trace telemetry analyzer, and N-of-1 experimental design toolkit for agent harness engineering."
+abstract: "Akribeia (Ancient Greek: exactness calibrated to the nature of the inquiry) is a theoretical and empirical research prototype for meta-level human–AI co-evolution in long-horizon agent collaboration, combining a machine-checked falsification ledger, 1,100+-session longitudinal telemetry, N-of-1 autocorrelation control, and zero-dependency wire-payload verification."

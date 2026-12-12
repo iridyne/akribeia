@@ -19,7 +19,7 @@ Two consequences shape everything below:
 |---|---|---|---|---|
 | Effectiveness | Did the turn end with the task done? | `premature_end_rate`, `abort_rate` | `analyze_traces.py` | measured |
 | Human–agent friction | How often does the human have to re-steer? | tool error rate (pooled + per tool) | `analyze_traces.py` | measured |
-| Human–agent friction | …per unit of finished work | repair turns per completed session (`uncalibrated_heuristic`, ZH/EN + post-abort) | `analyze_traces.py` | **in progress** (awaiting ≥20-incident R4 calibration) |
+| Human–agent friction | …per unit of finished work | repair turns per completed session (ZH/EN + post-abort heuristic tested against 20 blind human labels in `EXP-0018`: `κ = 0.30`, **refuted** for promotion; reported as `uncalibrated_heuristic` diagnostic only) | `analyze_traces.py` | **calibrated & refuted** (`H-016` / `F-007`; tool error rate stays primary) |
 | Token efficiency | Work produced per prompt token | prompt-cache hit rate, tool-output char share | `analyze_traces.py` | measured |
 | Token efficiency | …per unit of finished work | prompt tokens per completed session | `analyze_traces.py` | measured (proxy) |
 | Verification cost | What does the checking itself cost? | gate wall-clock, audit wall-clock, CI minutes | — | **planned** |
@@ -80,8 +80,8 @@ Status is either **done** (verifiable in this repository now), **in progress**, 
 | E1 | Unified CLI (`akribeia gate/trace/power/audit/report`) with zero runtime dependencies | `python3 scripts/akribeia.py --help` lists five subcommands; `tests/` covers dispatch | done |
 | E2 | `pyproject.toml` with a console script and no runtime dependencies | `pip install .` then `akribeia --help`; `dependencies = []` | done |
 | E3 | A failing fixture next to every passing one, runnable by hand | `examples/demo-payloads/anthropic_dead_extension.json` exits 1 with a blocked vacuous pass | done |
-| E4 | `[CC]` and Codex read-only adapters: parse their local JSONL logs into the analyzer's schema | `examples/demo-sessions-cc` and `examples/demo-sessions-codex` parse non-zero sessions, tool surfaces, and token/cache counts via `analyze_traces.py` (`--format auto|claude|codex|omp`) | done |
-| E5 | Local read-only capture of the real wire payload for `[CC]` / Codex (stdlib `http.server` proxy) | a captured payload passes `payload_gate.py` on a good config and fails on a missing rule | planned |
+| E4 | Claude Code and Codex read-only adapters: parse their local JSONL logs into the analyzer's schema | `examples/demo-sessions-cc` and `examples/demo-sessions-codex` parse non-zero sessions, tool surfaces, and token/cache counts via `analyze_traces.py` (`--format auto|claude|codex|omp`) | done |
+| E5 | Local read-only capture of the real wire payload for Claude Code / Codex (stdlib `http.server` proxy) | a captured payload passes `payload_gate.py` on a good config and fails on a missing rule | planned |
 | E6 | Built-in detector pack: cache-prefix drift, vacuous negative assertion, **MCP tool-schema budget gate**, skill lazy-load check | each detector has one fixture that fails and one that passes | in progress (cache-prefix drift, vacuous negative assertion, and MCP tool-schema budget gate done with `anthropic_mcp_bloat.json`; skill lazy-load check remaining) |
 
 E6 is the one with the clearest everyday payoff: an MCP server that ships forty tool schemas eats context before the first token of work, and nothing currently measures that.
@@ -91,14 +91,14 @@ E6 is the one with the clearest everyday payoff: an MCP server that ships forty 
 | # | Item | Acceptance check | Status |
 |---|---|---|---|
 | R1 | Randomized harness switcher: seeded alternating A/B of one toggle, sessions auto-labeled, paired permutation test at the end, report written to `experiments/` | a dry run over synthetic sessions reproduces the `nof1_power.py` false-positive/power figures | planned |
-| R2 | Cross-agent, cross-model desensitized comparison reports (same metric set: tool error rate, cache hit rate, context-growth slope, abort rate) | one report per comparison, each with a rerun script and synthetic fixture | planned |
-| R3 | Continuous falsification register: every popular configuration tested here that showed no gain, kept with its design and result | each entry has an experiment ID and a falsifier | in progress (the ledger already keeps refutations; the register is the reader-facing view) |
-| R4 | Friction metric validation: does a text-heuristic repair-turn count agree with human labels on ≥20 incidents? | agreement statistic reported; below threshold the metric stays uncalibrated | in progress (bilingual ZH/EN + post-abort detector and Cohen's κ calibration helper in `analyze_traces.py`; awaiting ≥20 human-labeled incidents) |
+| R2 | Cross-agent, cross-model desensitized comparison reports (same metric set: tool error rate, cache hit rate, context-growth slope, abort rate) | one report per comparison, each with a rerun script and synthetic fixture | **in progress** (OMP vs. Claude Code `1,077`-session study in [`reports/2026-11-27-cross-runtime-study.md`](../reports/2026-11-27-cross-runtime-study.md) + post-reset `1,104`-session longitudinal follow-up in [`reports/2026-12-12-longitudinal-evolution-study.md`](../reports/2026-12-12-longitudinal-evolution-study.md); Codex real-corpus slice pending) |
+| R3 | Continuous falsification register: every popular configuration tested here that showed no gain, kept with its design and result | each entry has an experiment ID and a falsifier | **done** ([`reports/falsification-register.md`](../reports/falsification-register.md): `F-001`–`F-008` live, continuously appended) |
+| R4 | Friction metric validation: does a text-heuristic repair-turn count agree with human labels on ≥20 incidents? | agreement statistic reported; below threshold the metric stays uncalibrated | **done — refuted** (`EXP-0018` blind 20-session calibration: `Cohen's κ = 0.3000`, `Spearman/φ = 0.3145`, `Precision = 50.0%`, `Recall = 71.4%`; logged as `F-007`, metric permanently restricted to `uncalibrated_heuristic` diagnostic) |
 | R5 | Token-efficiency frontier: plot harness variants on (tokens per completed session, effectiveness) instead of one score | frontier reported for at least three variants | planned |
 
 ## 6. Deliberately deferred
 
-- **CI wiring.** The gate is designed to run as a one-line CI step, but the repository does not ship a workflow for it yet. The tool must first be worth gating on: until the detector pack (E6) covers the failures this project actually hits, a CI job would only re-run the same fixtures the test suite already covers.
+- **Live-runtime CI gating.** `.github/workflows/validate.yml` already runs the stdlib audit, report, fixture payload-gate, and unittest checks on pushes to `main`; live wire-payload capture against real provider runtimes stays local-only until E5/E6 finish.
 - **Installable packaging polish.** `pyproject.toml` exists so the CLI can be installed, but publishing to PyPI is not planned until the adapter set (E4) is usable.
 
 ## 7. Non-goals

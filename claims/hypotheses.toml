@@ -87,14 +87,14 @@ notes = "The upstream regex only covered task:*; the local fork added sonic and 
 [[claim]]
 id = "H-008"
 statement = "Keeping the native bash interceptor alongside the pty lane reduces routing violations without blocking legitimate commands."
-status = "hypothesis"
-confidence = "low"
+status = "refuted"
+confidence = "medium"
 source = "local"
 scope = "local OMP configuration"
 experiment = "EXP-0008"
 metric = "policy_hit_rate, false_block_rate, tool_error_rate"
 falsifier = "False blocks rise above 2% of calls, or the interceptor catches nothing the pty lane misses in 30 days."
-notes = "Upstream disables the interceptor under the heuristic detector; this fork deliberately diverges."
+notes = "Refuted during the 1,056-session longitudinal audit (2026-11-26, F-003): the multi-lane tool-policy-nag extension (392 KB) repeatedly false-blocked legitimate remote SSH diagnostic commands in its PTY lane while its heuristic lane conflicted with native bashInterceptor. Retired in M-025 under D-006."
 
 [[claim]]
 id = "H-009"
@@ -171,14 +171,38 @@ notes = "Verified via scripts/nof1_power.py --seed 42 --trials 1000 (reports/202
 [[claim]]
 id = "H-016"
 statement = "Human-agent friction is measurable from session traces: repair turns per completed session, computed from a text heuristic, agrees with the human's own re-steer labels closely enough to steer experiments."
-status = "hypothesis"
-confidence = "low"
-source = "local + docs/program.md"
-scope = "single-user OMP sessions, one model"
+status = "refuted"
+confidence = "high"
+source = "local blind calibration (EXP-0018) + docs/program.md"
+scope = "single-user OMP interactive sessions (>=5 assistant turns)"
 experiment = "EXP-0018"
 metric = "repair_turn_precision, repair_turn_recall, spearman_vs_human_labels"
 falsifier = "Spearman agreement below 0.7 on 20 labeled sessions, or the heuristic cannot label at least 80% of sessions."
-notes = "A heuristic may draft labels; promotion of any harness claim that depends on it needs the calibrated metric (docs/method.md section 3). Until then, tool error rate is the only friction number this project reports."
+notes = "Refuted on 2026-12-12 via blind 20-session stratified human calibration plus independent error-aware sensitivity audit (EXP-0018, F-007): on raw rapid human labels (7/20), post-tool-error achieved kappa=-0.1650 (phi=-0.1791), lexical-only kappa=0.2941 (phi=0.3026), and combined lexical+post-abort kappa=0.3000 (phi=0.3145, P=50.0%, R=71.4%). Independent audit uncovered 1 human rapid-labeling micro-slip (a self-typo correction + explicit approval clicked due to surface negation under snippet compression) plus 3 boundary turns; across the entire 4-regime sensitivity envelope, combined kappa remained in [0.1000, 0.4000] (phi in [0.1155, 0.4082]), robustly clearing the falsifier (<0.60 / <0.70). Exposed both linear-chat channel multiplexing (Esc-aborts mix corrective interrupts with additive in-flight appends) and the context-bandwidth observer trade-off."
+
+[[claim]]
+id = "H-017"
+statement = "A natural-language prohibition in repository/agent instructions alone ('do not run multi-turn tasks in ephemeral /tmp directories') reduces the ephemeral --private-tmp-- session share by at least 50% without an entry-point protocol or working-directory gate."
+status = "refuted"
+confidence = "medium"
+source = "local longitudinal trace audit (EXP-0019, F-008)"
+scope = "single-user OMP longitudinal corpus (pre-reset Nov 1-25 N=160 vs post-reset Nov 27-Dec 10 N=27)"
+experiment = "EXP-0019"
+metric = "private_tmp_session_share, private_tmp_vs_named_tool_error_ratio"
+falsifier = "Ephemeral --private-tmp-- share drops by less than 50% relative after >=20 post-rule sessions, while retaining >1.5x higher tool error rate than named-project sessions."
+notes = "Refuted on 2026-12-12 (EXP-0019, F-008): despite an explicit written ban in live agent instructions, ephemeral --private-tmp-- share moved only from 78.1% (125/160) to 63.0% (17/27, -19.3% relative), and ephemeral sessions still suffered 2.16x higher tool error rates (9.94% vs 4.60%). Demonstrates text-rule decay under high-inertia human-AI entry habits."
+
+[[claim]]
+id = "H-018"
+statement = "Pairing a 30-second entry intent-contract freeze (target scope, source-isolation boundary, output perspective) with dual-track delivery/ vs audit/ exit separation reduces post-run human repair cascades in high-autonomy (>=50-turn) sessions by at least 50% within a <=15% token-cost overhead."
+status = "hypothesis"
+confidence = "low"
+source = "local micro-mechanism anatomy (reports/2026-12-12-comprehension-debt-mechanisms.md) + docs/co-evolution.md"
+scope = "single-user high-autonomy sessions (>=50 assistant turns)"
+experiment = "EXP-0020"
+metric = "post_run_repair_cascade_rate, prompt_tokens_per_completed_session"
+falsifier = "No >=50% reduction in multi-turn post-run repair cascades across 20 seeded alternating high-autonomy sessions, or prompt tokens per completed session increase by >15%."
+notes = "Targets comprehension debt at the entry and exit fault-lines identified in Stage II micro-mechanism forensics."
 
 [[claim]]
 id = "H-015"

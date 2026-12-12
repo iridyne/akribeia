@@ -3,7 +3,7 @@
 Generated from `claims/`, `mapping/`, `experiments/`, and `incidents/` by `scripts/report.py`.
 Do not edit by hand. Run `python3 scripts/report.py --write`.
 
-**Coverage:** 28/28 changes mapped to a claim (100%).
+**Coverage:** 31/31 changes mapped to a claim (100%).
 
 ## Literature claims
 
@@ -38,7 +38,7 @@ Do not edit by hand. Run `python3 scripts/report.py --write`.
 | H-005 | hypothesis | A weekly batch review catches regressions with acceptable lag and less noise than per-turn review. | EXP-0005 | A regression survives more than two weekly cycles, or more than half of flagged regressions are false alarms. |
 | H-006 | hypothesis | For this model class, a rule-layer edit has higher leverage per token than an extension-code change. | EXP-0006 | Extension changes show a larger median effect at equal token cost across five interventions. |
 | H-007 | hypothesis | The isolation nudge must treat the local writer roles (task, sonic, hard-task) as writers, or concurrent writes go unreminded. | EXP-0007 | No concurrent-write event in 30 days, or the nudge fires on read-only roles. |
-| H-008 | hypothesis | Keeping the native bash interceptor alongside the pty lane reduces routing violations without blocking legitimate commands. | EXP-0008 | False blocks rise above 2% of calls, or the interceptor catches nothing the pty lane misses in 30 days. |
+| H-008 | refuted | Keeping the native bash interceptor alongside the pty lane reduces routing violations without blocking legitimate commands. | EXP-0008 | False blocks rise above 2% of calls, or the interceptor catches nothing the pty lane misses in 30 days. |
 | H-009 | hypothesis | Wording-level prompt replacements that remove a specific ambiguity reduce the corresponding misread without side effects. | EXP-0009 | The misread persists at the same rate after the replacement, or a new misread appears in the same passage. |
 | H-010 | hypothesis | A local long-term memory improves recall-dependent tasks without polluting the working context. | EXP-0010 | Recall precision below 50%, or context tokens rise without a reduction in repeated questions. |
 | H-011 | hypothesis | A control-first gate before reporting headline metrics reduces premature conclusions in research sessions. | EXP-0013 | No reduction after 10 research reports, or the gate adds more than one turn to every report. |
@@ -46,7 +46,9 @@ Do not edit by hand. Run `python3 scripts/report.py --write`.
 | H-013 | hypothesis | A deterministic payload gate at the start of the weekly job detects a mapped rule that is missing from the provider payload, so no weekly cycle measures an undelivered intervention. | EXP-0015 | A delivery lapse reaches the metrics step without the gate failing, or the gate fails while every assertion is true. |
 | H-014 | supported | Under AR(1) serial dependence (rho >= 0.5), naive before/after harness comparisons inflate Type I false positives above 25%, whereas randomized alternating paired permutation tests keep false positives near nominal 5% while improving power at N >= 40. | EXP-0016 | Rand-Alt Perm exceeds 10% Type I error at rho=0.7, or Before/After stays below 10% Type I error. |
 | H-015 | supported | Requiring every negative wire-payload assertion to declare a positive witness assertion (requires_witness) prevents vacuous passes when the guarded extension fails to load (INC-0006). | EXP-0017 | A negative-only contract is accepted by payload_gate.py, or a negative assertion passes while its positive witness fails. |
-| H-016 | hypothesis | Human-agent friction is measurable from session traces: repair turns per completed session, computed from a text heuristic, agrees with the human's own re-steer labels closely enough to steer experiments. | EXP-0018 | Spearman agreement below 0.7 on 20 labeled sessions, or the heuristic cannot label at least 80% of sessions. |
+| H-016 | refuted | Human-agent friction is measurable from session traces: repair turns per completed session, computed from a text heuristic, agrees with the human's own re-steer labels closely enough to steer experiments. | EXP-0018 | Spearman agreement below 0.7 on 20 labeled sessions, or the heuristic cannot label at least 80% of sessions. |
+| H-017 | refuted | A natural-language prohibition in repository/agent instructions alone ('do not run multi-turn tasks in ephemeral /tmp directories') reduces the ephemeral --private-tmp-- session share by at least 50% without an entry-point protocol or working-directory gate. | EXP-0019 | Ephemeral --private-tmp-- share drops by less than 50% relative after >=20 post-rule sessions, while retaining >1.5x higher tool error rate than named-project sessions. |
+| H-018 | hypothesis | Pairing a 30-second entry intent-contract freeze (target scope, source-isolation boundary, output perspective) with dual-track delivery/ vs audit/ exit separation reduces post-run human repair cascades in high-autonomy (>=50-turn) sessions by at least 50% within a <=15% token-cost overhead. | EXP-0020 | No >=50% reduction in multi-turn post-run repair cascades across 20 seeded alternating high-autonomy sessions, or prompt tokens per completed session increase by >15%. |
 
 ## Decisions
 
@@ -79,7 +81,7 @@ Do not edit by hand. Run `python3 scripts/report.py --write`.
 | M-006 | config.yml:task.completionProbe | decision | D-002 |  |
 | M-007 | config.yml:security.enabled | decision | D-002 |  |
 | M-008 | extensions/isolation-nudge/index.ts:isWriter | hypothesis | H-007, LIT-008 | EXP-0007 |
-| M-009 | extensions/tool-policy-nag/index.ts | hypothesis | H-008, LIT-001 | EXP-0008 |
+| M-009 | extensions/tool-policy-nag/index.ts | decision | H-008, LIT-001, D-006 | EXP-0008 |
 | M-010 | extensions-last/system-prompt-replace/REPLACE-SYSTEM-default.yml | hypothesis | H-009, LIT-003 | EXP-0009 |
 | M-011 | extensions/mnemon | hypothesis | H-010, LIT-010, LIT-012 | EXP-0010 |
 | M-012 | bin/verify-target.sh | decision | D-009, LIT-001 |  |
@@ -99,6 +101,9 @@ Do not edit by hand. Run `python3 scripts/report.py --write`.
 | M-026 | adapters/omp/prompt-assert.ts, scripts/payload_gate.py, scripts/analyze_traces.py, contracts/example-harness-contract.toml | decision | D-010, D-012, D-013 |  |
 | M-027 | claims/literature.toml, docs/prior-art.md, README.md | decision | D-012, D-013, LIT-017 |  |
 | M-028 | scripts/analyze_traces.py, examples/demo-sessions-cc/, examples/demo-sessions-codex/, tests/test_akribeia.py, docs/program.md, README.md | decision | D-012, D-013 |  |
+| M-029 | docs/co-evolution.md, docs/theory.md, docs/program.md, README.md, reports/falsification-register.md, reports/2026-11-27-cross-runtime-study.md | decision | D-006, D-012, D-014, H-014, H-015 | EXP-0016, EXP-0017 |
+| M-030 | docs/co-evolution.md, docs/theory.md, docs/program.md, claims/hypotheses.toml, experiments/experiments.toml, reports/2026-12-12-comprehension-debt-mechanisms.md, reports/2026-12-12-longitudinal-evolution-study.md, reports/falsification-register.md, scripts/analyze_traces.py, tests/test_akribeia.py | decision | D-002, D-006, D-008, D-012, H-016, H-017, H-018 | EXP-0018, EXP-0019 |
+| M-031 | scripts/delivery-check.sh, prompts/weekly-review.md, scripts/audit.py, incidents/incidents.toml, README.md, docs/assets/co-evolution-model.svg, CITATION.cff, pyproject.toml | decision | D-005, D-010, D-012, D-014, H-013 | EXP-0015 |
 
 ## Experiments
 
@@ -111,7 +116,7 @@ Do not edit by hand. Run `python3 scripts/report.py --write`.
 | EXP-0005 | planned | H-005 | regression_detection_lag, false_alarm_rate | A regression survives more than two cycles, or more than half of flags are false alarms. |
 | EXP-0006 | planned | H-006 | effect_size_per_1k_prompt_tokens | Code interventions show a larger median effect at equal token cost. |
 | EXP-0007 | planned | H-007 | unreminded_concurrent_writes | No concurrent-write event, or the nudge fires on a read-only role. |
-| EXP-0008 | planned | H-008 | policy_hit_rate, false_block_rate, tool_error_rate | False blocks >2% of calls, or the interceptor catches nothing the pty lane misses. |
+| EXP-0008 | stopped | H-008 | policy_hit_rate, false_block_rate, tool_error_rate | False blocks >2% of calls, or the interceptor catches nothing the pty lane misses. |
 | EXP-0009 | planned | H-009 | targeted_misread_rate | The misread persists at the same rate, or a new misread appears in the same passage. |
 | EXP-0010 | planned | H-010 | recall_precision, context_tokens_per_session, repeated_question_rate | Recall precision <50%, or context tokens rise without fewer repeated questions. |
 | EXP-0011 | planned | H-001 | premature_endings_per_100 | The on/off difference is smaller than the phase-to-phase variation, or the conclusion shape metric shows no change. |
@@ -121,7 +126,9 @@ Do not edit by hand. Run `python3 scripts/report.py --write`.
 | EXP-0015 | running | H-013 | undetected_delivery_lapses | A lapse reaches the metrics step without the gate failing, or the gate fails while every assertion is true. |
 | EXP-0016 | complete | H-014 | type1_fp_rate, power | Rand-Alt Perm exceeds 10% FP at rho=0.7, or AB stays below 10% FP. |
 | EXP-0017 | complete | H-015 | vacuous_pass_rate, schema_rejection_rate | Any vacuous pass occurs or negative-only contract passes schema validation. |
-| EXP-0018 | planned | H-016 | repair_turn_precision, repair_turn_recall, spearman_vs_human_labels | Spearman below 0.7, or the heuristic leaves more than 20% of sessions unlabelable. |
+| EXP-0018 | complete | H-016 | repair_turn_precision, repair_turn_recall, spearman_vs_human_labels | Spearman below 0.7, or the heuristic leaves more than 20% of sessions unlabelable. |
+| EXP-0019 | complete | H-017 | private_tmp_session_share, private_tmp_vs_named_tool_error_ratio | Ephemeral --private-tmp-- share drops by less than 50% relative after >=20 sessions while retaining >1.5x higher tool error rate than named projects. |
+| EXP-0020 | planned | H-018 | post_run_repair_cascade_rate, prompt_tokens_per_completed_session | No >=50% reduction in post-run multi-turn repair cascades, or prompt tokens per completed session rise by >15%. |
 
 ## Incidents
 
@@ -133,3 +140,4 @@ Do not edit by hand. Run `python3 scripts/report.py --write`.
 | INC-0004 | model-tool | model | state-tracking failure |  |
 | INC-0005 | model-tool | harness | tool recovery failure |  |
 | INC-0006 | model-grader | grader | verification failure | M-020 |
+| INC-0007 | model-grader | grader | verification observability gap | M-031 |

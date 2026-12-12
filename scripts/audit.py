@@ -68,7 +68,7 @@ SECRET_PATTERNS = [
     (re.compile(r"\b10\.\d{1,3}\.\d{1,3}\.\d{1,3}\b"), "private IPv4"),
     (re.compile(r"/Users/[A-Za-z0-9._-]+"), "home-directory path"),
 ]
-TEXT_SUFFIXES = {".md", ".toml", ".jsonl", ".py", ".sh", ".yml", ".yaml", ".cff", ".txt"}
+TEXT_SUFFIXES = {".md", ".toml", ".jsonl", ".py", ".sh", ".yml", ".yaml", ".cff", ".txt", ".svg"}
 
 
 def load(path: Path) -> dict[str, Any]:

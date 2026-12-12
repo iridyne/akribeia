@@ -88,6 +88,18 @@ def _extract_plain_text(content: Any) -> str:
     return ""
 
 
+RUNTIME_SYNTHETIC_USER_PREFIXES = (
+    "[async-result]",
+    "[launch-completion]",
+)
+
+
+def _is_runtime_synthetic_user_text(text: str) -> bool:
+    """Detect runtime-injected callback messages serialized under role='user'."""
+    stripped = text.lstrip()
+    return stripped.startswith(RUNTIME_SYNTHETIC_USER_PREFIXES)
+
+
 def classify_repair_turn(text: str, *, after_abort: bool = False) -> tuple[bool, bool, bool, bool]:
     """Return (is_repair, zh_cue, en_cue, post_abort_followup) without storing or emitting raw text."""
     zh = bool(ZH_REPAIR_CUES_RE.search(text))
@@ -291,6 +303,8 @@ def parse_session_file(
     def _record_user_turn(plain_text: str, chars: int) -> None:
         nonlocal user_turns, user_chars, last_role, prev_assistant_aborted, codex_turn_has_assistant_msg
         nonlocal repair_turns, repair_cue_zh_turns, repair_cue_en_turns, post_abort_followups
+        if _is_runtime_synthetic_user_text(plain_text):
+            return
         user_turns += 1
         user_chars += chars
         last_role = "user"

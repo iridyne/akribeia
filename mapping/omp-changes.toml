@@ -85,11 +85,11 @@ notes = "Upstream only covered task:*."
 id = "M-009"
 date = "2026-11-13"
 target = "extensions/tool-policy-nag/index.ts"
-value = "Keep the native bash interceptor; actionable pty refusal text; run the risk lane before the interceptor skip."
-claims = ["H-008", "LIT-001"]
-status = "hypothesis"
+value = "Keep the native bash interceptor; actionable pty refusal text; run the risk lane before the interceptor skip (subsequently retired and deleted on 2026-11-26 in M-025 / F-003 after H-008 refutation)."
+claims = ["H-008", "LIT-001", "D-006"]
+status = "decision"
 evidence = "EXP-0008"
-notes = "Defense in depth diverges from upstream's interceptor-off behavior."
+notes = "Retired under D-006 on 2026-11-26 after longitudinal audit showed PTY false-blocks on remote SSH commands."
 
 [[change]]
 id = "M-010"
@@ -280,3 +280,33 @@ claims = ["D-012", "D-013"]
 status = "decision"
 evidence = ""
 notes = "Zero runtime dependencies; privacy-safe aggregation verified against local Claude Code session files without emitting raw text or paths."
+
+[[change]]
+id = "M-029"
+date = "2026-11-27"
+target = "docs/co-evolution.md, docs/theory.md, docs/program.md, README.md, reports/falsification-register.md, reports/2026-11-27-cross-runtime-study.md"
+value = "Pure-Markdown research milestone: codify the post-ChatGPT human-AI negative-feedback co-evolution charter (docs/co-evolution.md), launch the R3 Continuous Falsification Register (F-001..F-006), publish the R2 1,077-session OMP vs. Claude Code desensitized trace study, and fix README/program D-014 & CI notes (zero new code/tools)."
+claims = ["D-006", "D-012", "D-014", "H-014", "H-015"]
+status = "decision"
+evidence = "EXP-0016, EXP-0017"
+notes = "Markdown-first theoretical prototype discipline: zero new scripts or dependencies added; LaunchAgent com.iridyne.pch also refreshed to current repo path."
+
+[[change]]
+id = "M-030"
+date = "2026-12-12"
+target = "docs/co-evolution.md, docs/theory.md, docs/program.md, claims/hypotheses.toml, experiments/experiments.toml, reports/2026-12-12-comprehension-debt-mechanisms.md, reports/2026-12-12-longitudinal-evolution-study.md, reports/falsification-register.md, scripts/analyze_traces.py, tests/test_akribeia.py"
+value = "Codify asymptotic dual-fallibility & comprehension-preserving autonomy theory; publish 150:1 micro-mechanism anatomy + blind 20-session human calibration & 4-regime sensitivity audit refuting H-016 (EXP-0018, F-007); publish 1,104-session Stage IV longitudinal study refuting pure text entry bans (H-017, EXP-0019, F-008); preregister H-018/EXP-0020; filter runtime synthetic user callbacks in analyze_traces.py."
+claims = ["D-002", "D-006", "D-008", "D-012", "H-016", "H-017", "H-018"]
+status = "decision"
+evidence = "EXP-0018, EXP-0019"
+notes = "Zero new dependencies; human labels audited across error-aware sensitivity bounds; raw prompts kept out of repository (D-005)."
+
+[[change]]
+id = "M-031"
+date = "2026-12-12"
+target = "scripts/delivery-check.sh, prompts/weekly-review.md, scripts/audit.py, incidents/incidents.toml, README.md, docs/assets/co-evolution-model.svg, CITATION.cff, pyproject.toml"
+value = "Close INC-0007 by logging path-redacted extension basenames on load failure in delivery-check.sh; align weekly-review.md with D-014; extend audit.py secret/path scan to .svg assets; restructure README.md around reader-first meta-level interaction thesis with visual architecture SVG and zero off-topic external anchors."
+claims = ["D-005", "D-010", "D-012", "D-014", "H-013"]
+status = "decision"
+evidence = "EXP-0015"
+notes = "Verified delivery-check.sh passes 10/10 assertions under clean launchd env -i reproduction."

@@ -241,6 +241,50 @@ class TestAnalyzeTraces(unittest.TestCase):
         small = analyze_traces.evaluate_repair_calibration([True, False], [True, False])
         self.assertFalse(small["calibrated"])
 
+    def test_runtime_synthetic_user_callbacks_excluded_from_human_turns(self) -> None:
+        import tempfile
+
+        lines = [
+            json.dumps({"type": "session", "timestamp": "2026-12-01T00:00:00Z", "cwd": "/work/proj"}),
+            json.dumps({"type": "message", "message": {"role": "user", "content": "Start task"}}),
+            json.dumps(
+                {
+                    "type": "message",
+                    "message": {
+                        "role": "assistant",
+                        "stopReason": "aborted",
+                        "content": [{"type": "text", "text": "Working"}],
+                    },
+                }
+            ),
+            json.dumps(
+                {
+                    "type": "message",
+                    "message": {
+                        "role": "user",
+                        "content": "[launch-completion] Supervised process exited with exit code 0.",
+                    },
+                }
+            ),
+            json.dumps(
+                {
+                    "type": "message",
+                    "message": {
+                        "role": "assistant",
+                        "stopReason": "endTurn",
+                        "content": [{"type": "text", "text": "Done."}],
+                    },
+                }
+            ),
+        ]
+        with tempfile.TemporaryDirectory() as tmp:
+            p = Path(tmp) / "synthetic.jsonl"
+            p.write_text("\n".join(lines) + "\n", encoding="utf-8")
+            rep = analyze_traces.analyze_directory(Path(tmp), seed=42)
+        self.assertEqual(rep["friction"]["followup_user_turns"], 0)
+        self.assertEqual(rep["friction"]["post_abort_followups"], 0)
+        self.assertEqual(rep["friction"]["repair_turns_total"], 0)
+
 
 class TestNof1Power(unittest.TestCase):
     def test_deterministic_and_autocorrelation_inflates_before_after_fp(self) -> None:
