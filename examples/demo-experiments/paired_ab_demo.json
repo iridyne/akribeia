@@ -1,0 +1,23 @@
+{
+  "experiment": "EXP-0020-dryrun-entry-exit-contract",
+  "metric": "post_run_repair_turns",
+  "lower_is_better": true,
+  "observations": [
+    {"pair": 1, "arm": "A", "value": 3, "tokens": 28400000},
+    {"pair": 1, "arm": "B", "value": 0, "tokens": 19200000},
+    {"pair": 2, "arm": "B", "value": 1, "tokens": 21500000},
+    {"pair": 2, "arm": "A", "value": 4, "tokens": 31000000},
+    {"pair": 3, "arm": "A", "value": 2, "tokens": 24100000},
+    {"pair": 3, "arm": "B", "value": 0, "tokens": 18700000},
+    {"pair": 4, "arm": "B", "value": 0, "tokens": 16900000},
+    {"pair": 4, "arm": "A", "value": 3, "tokens": 27800000},
+    {"pair": 5, "arm": "B", "value": 1, "tokens": 22000000},
+    {"pair": 5, "arm": "A", "value": 3, "tokens": 29500000},
+    {"pair": 6, "arm": "A", "value": 2, "tokens": 25300000},
+    {"pair": 6, "arm": "B", "value": 0, "tokens": 19800000},
+    {"pair": 7, "arm": "B", "value": 0, "tokens": 17600000},
+    {"pair": 7, "arm": "A", "value": 2, "tokens": 26400000},
+    {"pair": 8, "arm": "A", "value": 3, "tokens": 30200000},
+    {"pair": 8, "arm": "B", "value": 1, "tokens": 20900000}
+  ]
+}

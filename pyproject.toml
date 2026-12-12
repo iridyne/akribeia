@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "akribeia"
-version = "0.4.0"
+version = "0.5.0"
 description = "Meta-level human-AI co-evolution ledger, wire-payload gate, trace telemetry, and N-of-1 experiment instruments."
 readme = "README.md"
 requires-python = ">=3.12"
@@ -22,4 +22,4 @@ akribeia = "akribeia:main"
 
 [tool.setuptools]
 package-dir = { "" = "scripts" }
-py-modules = ["akribeia", "audit", "report", "payload_gate", "analyze_traces", "nof1_power"]
+py-modules = ["akribeia", "audit", "report", "payload_gate", "comprehension_gate", "analyze_traces", "nof1_experiment", "nof1_power"]

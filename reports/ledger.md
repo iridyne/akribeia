@@ -3,7 +3,7 @@
 Generated from `claims/`, `mapping/`, `experiments/`, and `incidents/` by `scripts/report.py`.
 Do not edit by hand. Run `python3 scripts/report.py --write`.
 
-**Coverage:** 31/31 changes mapped to a claim (100%).
+**Coverage:** 32/32 changes mapped to a claim (100%).
 
 ## Literature claims
 
@@ -104,6 +104,7 @@ Do not edit by hand. Run `python3 scripts/report.py --write`.
 | M-029 | docs/co-evolution.md, docs/theory.md, docs/program.md, README.md, reports/falsification-register.md, reports/2026-11-27-cross-runtime-study.md | decision | D-006, D-012, D-014, H-014, H-015 | EXP-0016, EXP-0017 |
 | M-030 | docs/co-evolution.md, docs/theory.md, docs/program.md, claims/hypotheses.toml, experiments/experiments.toml, reports/2026-12-12-comprehension-debt-mechanisms.md, reports/2026-12-12-longitudinal-evolution-study.md, reports/falsification-register.md, scripts/analyze_traces.py, tests/test_akribeia.py | decision | D-002, D-006, D-008, D-012, H-016, H-017, H-018 | EXP-0018, EXP-0019 |
 | M-031 | scripts/delivery-check.sh, prompts/weekly-review.md, scripts/audit.py, incidents/incidents.toml, README.md, docs/assets/co-evolution-model.svg, CITATION.cff, pyproject.toml | decision | D-005, D-010, D-012, D-014, H-013 | EXP-0015 |
+| M-032 | scripts/comprehension_gate.py, scripts/nof1_experiment.py, scripts/akribeia.py, examples/demo-contracts/, examples/demo-experiments/, tests/test_akribeia.py, .github/workflows/validate.yml, docs/co-evolution.md, docs/program.md, README.md, docs/assets/co-evolution-model.svg, pyproject.toml, CITATION.cff | decision | D-002, D-006, D-012, D-013, H-014, H-017, H-018 | EXP-0016, EXP-0019, EXP-0020 |
 
 ## Experiments
 

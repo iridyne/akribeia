@@ -17,6 +17,8 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import akribeia  # noqa: E402
 import analyze_traces  # noqa: E402
 import audit  # noqa: E402
+import comprehension_gate  # noqa: E402
+import nof1_experiment  # noqa: E402
 import nof1_power  # noqa: E402
 import payload_gate  # noqa: E402
 import report  # noqa: E402
@@ -165,7 +167,10 @@ class TestPayloadGate(unittest.TestCase):
 class TestCli(unittest.TestCase):
     def test_help_lists_every_command(self) -> None:
         self.assertEqual(akribeia.main(["--help"]), 0)
-        self.assertEqual(sorted(akribeia.COMMANDS), ["audit", "gate", "power", "report", "trace"])
+        self.assertEqual(
+            sorted(akribeia.COMMANDS),
+            ["audit", "contract", "experiment", "gate", "power", "report", "trace"],
+        )
 
     def test_unknown_command_exits_2(self) -> None:
         self.assertEqual(akribeia.main(["nope"]), 2)
@@ -296,6 +301,67 @@ class TestNof1Power(unittest.TestCase):
         self.assertGreater(by_key[(0.7, "before_after")]["type1_fp_rate"], 0.25)
         # Randomized alternating permutation test stays controlled near nominal alpha=0.05
         self.assertLess(by_key[(0.7, "rand_alt_perm")]["type1_fp_rate"], 0.12)
+
+
+class TestComprehensionGate(unittest.TestCase):
+    def test_selftest_oracle_passes(self) -> None:
+        self.assertEqual(comprehension_gate.selftest(), 0)
+
+    def test_entry_good_passes_and_tmp_bad_fails(self) -> None:
+        self.assertEqual(
+            comprehension_gate.main(
+                ["--mode", "entry", "--contract", str(ROOT / "examples" / "demo-contracts" / "entry_good.toml")]
+            ),
+            0,
+        )
+        self.assertEqual(
+            comprehension_gate.main(
+                ["--mode", "entry", "--contract", str(ROOT / "examples" / "demo-contracts" / "entry_bad_tmp.toml")]
+            ),
+            1,
+        )
+
+    def test_exit_dual_track_good_passes_and_hedged_dump_fails(self) -> None:
+        self.assertEqual(
+            comprehension_gate.main(
+                [
+                    "--mode",
+                    "exit",
+                    "--delivery",
+                    str(ROOT / "examples" / "demo-contracts" / "delivery_good.md"),
+                    "--audit",
+                    str(ROOT / "examples" / "demo-contracts" / "audit_good.md"),
+                ]
+            ),
+            0,
+        )
+        self.assertEqual(
+            comprehension_gate.main(
+                [
+                    "--mode",
+                    "exit",
+                    "--delivery",
+                    str(ROOT / "examples" / "demo-contracts" / "delivery_bad_hedged.md"),
+                    "--audit",
+                    str(ROOT / "examples" / "demo-contracts" / "audit_good.md"),
+                ]
+            ),
+            1,
+        )
+
+
+class TestNof1Experiment(unittest.TestCase):
+    def test_selftest_oracle_passes(self) -> None:
+        self.assertEqual(nof1_experiment.selftest(), 0)
+
+    def test_demo_paired_experiment_clears_falsifier(self) -> None:
+        payload = json.loads(
+            (ROOT / "examples" / "demo-experiments" / "paired_ab_demo.json").read_text(encoding="utf-8")
+        )
+        res = nof1_experiment.evaluate_paired_experiment(payload, seed=42)
+        self.assertEqual(res["verdict"], "CLEARS_FALSIFIER")
+        self.assertLess(res["p_value"], 0.05)
+        self.assertTrue(res["token_guard_ok"])
 
 
 if __name__ == "__main__":

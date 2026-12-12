@@ -310,3 +310,13 @@ claims = ["D-005", "D-010", "D-012", "D-014", "H-013"]
 status = "decision"
 evidence = "EXP-0015"
 notes = "Verified delivery-check.sh passes 10/10 assertions under clean launchd env -i reproduction."
+
+[[change]]
+id = "M-032"
+date = "2026-12-13"
+target = "scripts/comprehension_gate.py, scripts/nof1_experiment.py, scripts/akribeia.py, examples/demo-contracts/, examples/demo-experiments/, tests/test_akribeia.py, .github/workflows/validate.yml, docs/co-evolution.md, docs/program.md, README.md, docs/assets/co-evolution-model.svg, pyproject.toml, CITATION.cff"
+value = "Close Theory-to-Code gap (v0.5.0): ship zero-dependency comprehension_gate.py (akribeia contract --mode entry|exit enforcing non-/tmp workspace identity, source isolation, dual-track delivery/audit separation, anti-hedging binary verdicts, and [E*] anchor resolution) and nof1_experiment.py (akribeia experiment schedule|analyze running seeded alternating schedules and exact/Monte-Carlo paired sign-flip permutation tests); simplify docs/README/SVG into a jargon-free 1-to-1 Two-Loop architecture."
+claims = ["D-002", "D-006", "D-012", "D-013", "H-014", "H-017", "H-018"]
+status = "decision"
+evidence = "EXP-0016, EXP-0019, EXP-0020"
+notes = "25/25 stdlib unit tests passing; every architectural box in README.md and co-evolution.md now maps 1-to-1 to an executable CLI subcommand."

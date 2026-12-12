@@ -2,8 +2,8 @@ cff-version: 1.2.0
 title: "Akribeia — Meta-Level Human–AI Co-Evolution & Epistemic Verification Prototype"
 message: "If you use this research prototype or its ledgers, cite it as below."
 type: software
-version: "0.4.0"
-date-released: "2026-12-12"
+version: "0.5.0"
+date-released: "2026-12-13"
 license: MIT
 repository-code: "https://github.com/iridyne/akribeia"
 url: "https://github.com/iridyne/akribeia"

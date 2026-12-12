@@ -1,0 +1,20 @@
+# Example passing Entry Intent Contract (freezes scope before a multi-hundred-turn run)
+workspace_root = "projects/cohort-verification"
+frozen_assumptions = [
+  "Watermarked rehearsal figures in fixtures/ are synthetic test assets, not production bugs.",
+  "Inspect rendered page PNGs rather than unpacked raw container media.",
+]
+
+[source_boundary]
+allowed_sources = [
+  "data/canonical_tables/",
+  "src/validators/",
+]
+forbidden_sources = [
+  "inbox/external_collaborator_draft.xlsx",
+]
+
+[deliverables]
+delivery_path = "outputs/delivery_brief.md"
+audit_path = "outputs/audit_trail.md"
+positive_witness = "akribeia contract --mode exit --delivery outputs/delivery_brief.md --audit outputs/audit_trail.md exits 0"

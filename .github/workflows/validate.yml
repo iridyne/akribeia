@@ -22,10 +22,16 @@ jobs:
         run: python3 scripts/audit.py
       - name: Generated ledger is current
         run: python3 scripts/report.py --check
-      - name: Payload gate oracle self-test
-        run: python3 scripts/payload_gate.py --selftest
-      - name: Payload gate demo contracts (Anthropic + OpenAI)
+      - name: Comprehension gate self-test & fixtures (Entry + Dual-Track Exit)
         run: |
+          python3 scripts/comprehension_gate.py --selftest
+          python3 scripts/comprehension_gate.py --mode entry --contract examples/demo-contracts/entry_good.toml
+          python3 scripts/comprehension_gate.py --mode exit \
+            --delivery examples/demo-contracts/delivery_good.md \
+            --audit examples/demo-contracts/audit_good.md
+      - name: Payload gate oracle self-test & demo contracts
+        run: |
+          python3 scripts/payload_gate.py --selftest
           python3 scripts/payload_gate.py \
             --contract contracts/example-harness-contract.toml \
             --payload examples/demo-payloads/anthropic_good.json \
@@ -33,7 +39,10 @@ jobs:
           python3 scripts/payload_gate.py \
             --contract contracts/example-harness-contract.toml \
             --payload examples/demo-payloads/openai_good.json
-      - name: Demo trace analyzer smoke check
-        run: python3 scripts/analyze_traces.py examples/demo-sessions --markdown
+      - name: N-of-1 experiment runner & trace analyzer smoke checks
+        run: |
+          python3 scripts/nof1_experiment.py --selftest
+          python3 scripts/nof1_experiment.py analyze --input examples/demo-experiments/paired_ab_demo.json --markdown
+          python3 scripts/analyze_traces.py examples/demo-sessions --markdown
       - name: Full zero-dependency unit test suite
         run: python3 -m unittest discover -s tests -v

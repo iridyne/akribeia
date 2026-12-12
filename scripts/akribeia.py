@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 """Unified CLI for Akribeia. Zero runtime dependencies.
 
-    akribeia gate   --contract CONTRACT --payload PAYLOAD [--baseline-payload B] [--json]
-    akribeia trace  SESSIONS_DIR [--since YYYY-MM-DD] [--markdown]
-    akribeia power  [--seed 42] [--trials 1000] [--markdown]
-    akribeia audit  [--selftest]
-    akribeia report [--write | --check]
+    akribeia contract   --mode {entry,exit} ... | --selftest
+    akribeia gate       --contract CONTRACT --payload PAYLOAD [--baseline-payload B] [--json]
+    akribeia trace      SESSIONS_DIR [--since YYYY-MM-DD] [--markdown]
+    akribeia experiment {schedule,analyze} ... | --selftest
+    akribeia power      [--seed 42] [--trials 1000] [--markdown]
+    akribeia audit      [--selftest]
+    akribeia report     [--write | --check]
 
 Every subcommand delegates to the module that owns the logic and forwards its
 exit code, so CI can use either this entry point or the script directly.
@@ -21,8 +23,16 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 # subcommand -> (module name, one-line description)
 COMMANDS: dict[str, tuple[str, str]] = {
+    "contract": (
+        "comprehension_gate",
+        "gate pre-flight entry intent contracts and dual-track (delivery/audit) exit outputs",
+    ),
     "gate": ("payload_gate", "verify a serialized provider payload against a contract"),
     "trace": ("analyze_traces", "privacy-safe telemetry from local JSONL session traces"),
+    "experiment": (
+        "nof1_experiment",
+        "generate seeded alternating schedules and evaluate paired permutation tests",
+    ),
     "power": ("nof1_power", "N-of-1 autocorrelation and statistical power simulator"),
     "audit": ("audit", "validate ledgers, cross-references, and secret/path hygiene"),
     "report": ("report", "render or check reports/ledger.md"),

@@ -77,12 +77,12 @@ Status is either **done** (verifiable in this repository now), **in progress**, 
 
 | # | Item | Acceptance check | Status |
 |---|---|---|---|
-| E1 | Unified CLI (`akribeia gate/trace/power/audit/report`) with zero runtime dependencies | `python3 scripts/akribeia.py --help` lists five subcommands; `tests/` covers dispatch | done |
+| E1 | Unified CLI (`akribeia contract/gate/trace/experiment/power/audit/report`) with zero runtime dependencies | `python3 scripts/akribeia.py --help` lists seven subcommands; `tests/` covers dispatch | done |
 | E2 | `pyproject.toml` with a console script and no runtime dependencies | `pip install .` then `akribeia --help`; `dependencies = []` | done |
 | E3 | A failing fixture next to every passing one, runnable by hand | `examples/demo-payloads/anthropic_dead_extension.json` exits 1 with a blocked vacuous pass | done |
 | E4 | Claude Code and Codex read-only adapters: parse their local JSONL logs into the analyzer's schema | `examples/demo-sessions-cc` and `examples/demo-sessions-codex` parse non-zero sessions, tool surfaces, and token/cache counts via `analyze_traces.py` (`--format auto|claude|codex|omp`) | done |
 | E5 | Local read-only capture of the real wire payload for Claude Code / Codex (stdlib `http.server` proxy) | a captured payload passes `payload_gate.py` on a good config and fails on a missing rule | planned |
-| E6 | Built-in detector pack: cache-prefix drift, vacuous negative assertion, **MCP tool-schema budget gate**, skill lazy-load check | each detector has one fixture that fails and one that passes | in progress (cache-prefix drift, vacuous negative assertion, and MCP tool-schema budget gate done with `anthropic_mcp_bloat.json`; skill lazy-load check remaining) |
+| E6 | Built-in detector pack: cache-prefix drift, vacuous negative assertion, **MCP tool-schema budget gate**, **entry/exit comprehension gate** (`comprehension_gate.py`), skill lazy-load check | each detector has one fixture that fails and one that passes | in progress (cache-prefix drift, vacuous negative assertion, MCP tool-schema budget gate, and entry/exit comprehension gate done; skill lazy-load check remaining) |
 
 E6 is the one with the clearest everyday payoff: an MCP server that ships forty tool schemas eats context before the first token of work, and nothing currently measures that.
 
@@ -90,7 +90,7 @@ E6 is the one with the clearest everyday payoff: an MCP server that ships forty 
 
 | # | Item | Acceptance check | Status |
 |---|---|---|---|
-| R1 | Randomized harness switcher: seeded alternating A/B of one toggle, sessions auto-labeled, paired permutation test at the end, report written to `experiments/` | a dry run over synthetic sessions reproduces the `nof1_power.py` false-positive/power figures | planned |
+| R1 | Randomized N-of-1 experiment runner (`scripts/nof1_experiment.py`): seeded balanced alternating schedule (`max_run <= 2`) + paired sign-flip permutation test & token-cost guardrail | `python3 scripts/nof1_experiment.py --selftest` and `examples/demo-experiments/paired_ab_demo.json` pass in CI | **done** |
 | R2 | Cross-agent, cross-model desensitized comparison reports (same metric set: tool error rate, cache hit rate, context-growth slope, abort rate) | one report per comparison, each with a rerun script and synthetic fixture | **in progress** (OMP vs. Claude Code `1,077`-session study in [`reports/2026-11-27-cross-runtime-study.md`](../reports/2026-11-27-cross-runtime-study.md) + post-reset `1,104`-session longitudinal follow-up in [`reports/2026-12-12-longitudinal-evolution-study.md`](../reports/2026-12-12-longitudinal-evolution-study.md); Codex real-corpus slice pending) |
 | R3 | Continuous falsification register: every popular configuration tested here that showed no gain, kept with its design and result | each entry has an experiment ID and a falsifier | **done** ([`reports/falsification-register.md`](../reports/falsification-register.md): `F-001`–`F-008` live, continuously appended) |
 | R4 | Friction metric validation: does a text-heuristic repair-turn count agree with human labels on ≥20 incidents? | agreement statistic reported; below threshold the metric stays uncalibrated | **done — refuted** (`EXP-0018` blind 20-session calibration: `Cohen's κ = 0.3000`, `Spearman/φ = 0.3145`, `Precision = 50.0%`, `Recall = 71.4%`; logged as `F-007`, metric permanently restricted to `uncalibrated_heuristic` diagnostic) |
