@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "akribeia"
-version = "0.5.0"
-description = "Meta-level human-AI co-evolution ledger, wire-payload gate, trace telemetry, and N-of-1 experiment instruments."
+version = "0.5.1"
+description = "Empirical research ledger and zero-dependency reference prototypes for longitudinal human-AI agent collaboration."
 readme = "README.md"
 requires-python = ">=3.12"
 license = { file = "LICENSE" }

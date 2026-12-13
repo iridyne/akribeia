@@ -1,65 +1,53 @@
-# Architecture & Thesis: Keeping Long-Horizon Agents Under Human Comprehension
+# Research Charter: Why Closed-Exam Harness Assumptions Fail in Longitudinal Human–AI Work
 
-This document states **what problem Akribeia solves** and how every theoretical principle in this repository maps **1-to-1** to an executable zero-dependency check.
+This charter defines the **meta-level research thesis** of Akribeia, the three empirical laws established across `1,104` real sessions (`24.58B` prompt tokens), and the strict subsidiary role of code in this repository.
 
-## 1. The Two Failures of Multi-Hundred-Turn Agent Work
+## 1. Research Positioning: Wind Tunnel, Not Commercial Winglet
 
-When coding and research agents (`Claude Code`, `OpenAI Codex CLI`, `OMP`) run **hundreds of autonomous turns per prompt**, developers hit two recurring failures:
+Akribeia is **not** a SaaS product, a DevOps CLI marketed for daily installation, or another agent framework.
 
-1. **Single-Run Comprehension Debt (AI finishes the run, human loses the mental model):**  
-   In audited long runs (`3` prompts driving `465` autonomous turns; `1.23M` reasoning characters compressed into `8.2K` visible characters — **`150:1` compression**), the bottleneck is no longer code generation; it is **human reading and verification bandwidth**. Without hard gates at launch and handoff:
-   - runs start in rootless `/tmp` folders (`2.16×` higher tool failure rate; `F-008`) or sprint `400+` turns on unfrozen assumptions;
-   - external draft attachments get mixed silently with canonical repository tables;
-   - the final output dumps `26,000` words mixing debug noise with conclusions, or invents hedged evasions (`"credible-undecidable"` / `可信-不能判定`) instead of a verifiable binary verdict.
-2. **Cross-Session Tuning Illusions (fixing friction by unverified vibes):**  
-   When developers try to fix agent friction by adding Markdown rules, skills, or plugins:
-   - rules silently fail to reach the serialized API request, while negative checks (`!payload.includes(old_str)`) report **false green** because the extension crashed at startup (`F-004`);
-   - global MCP servers (`+61.8%` Turn-1 tax; `F-002`) and "token-saving" rewriters (`+9,667` chars; `F-001`) bloat context before work starts;
-   - naive "two weeks before vs. two weeks after" comparisons on a single developer's autocorrelated workload ($\rho = 0.7$) falsely declare zero-effect tweaks "significant" **`41.6%` of the time** (`F-005`).
+Like an aerodynamics wind-tunnel study (or empirical trace studies such as Cemri et al. 2025 on multi-agent failure modes and METR 2024 on scaffolding variance), **its primary contribution is theoretical and empirical**:
+1. **Propose falsifiable meta-level hypotheses** about what happens when a real human works longitudinally with a multi-hundred-turn autonomous agent;
+2. **Test and falsify those hypotheses** against a massive, privacy-safe corpus of real daily collaboration (`1,031` OMP + `73` Claude Code sessions; `131,687` tool calls); and
+3. **Provide minimal, zero-dependency reference prototypes** (`scripts/`) solely so every statistical proof, falsification, and proposed mechanism can be audited and reproduced in seconds.
 
-## 2. Two Tightly Coupled Control Loops (1-to-1 Theory ↔ Code)
+Once a law is proved in the wind tunnel, it directly informs how live harnesses are architected and pruned — without turning the wind tunnel itself into bloatware.
 
-Akribeia pairs **Single-Run Guardrails** (protecting human comprehension on one long run) with a **Cross-Session Evolution Loop** (preventing statistical self-deception across weeks). Every box below corresponds directly to a pure-stdlib CLI command:
+## 2. The Thesis: Collapse of the Three "Unmanned Closed-Exam" Assumptions
 
-| Loop | Control Point | Failure Prevented | Executable Command (`scripts/`) |
-| :--- | :--- | :--- | :--- |
-| **Loop 1: Single-Run Guardrails** | **1. Before Launch (Entry)** | Rootless `/tmp` runs (`F-008`), unfrozen assumptions, cross-source data mixing | `akribeia contract --mode entry` (`comprehension_gate.py`) |
-| | **2. On the Wire (Request)** | Silent rule drops, dead-extension vacuous greens (`F-004`), cache drift, MCP bloat (`F-002`) | `akribeia gate` (`payload_gate.py`) |
-| | **3. At Handoff (Exit)** | `26k`-word mixed dumps, coined hedged evasions, unanchored claims lacking audit links | `akribeia contract --mode exit` (`comprehension_gate.py`) |
-| **Loop 2: Cross-Session Evolution** | **4. Local Telemetry** | Cloud privacy leaks; English-only blind spots on bilingual workflows (`F-006`) | `akribeia trace` (`analyze_traces.py`) |
-| | **5. N-of-1 Statistical Test** | `41.6%` before/after autocorrelation false positives (`F-005`) | `akribeia experiment` & `power` (`nof1_experiment.py`, `nof1_power.py`) |
-| | **6. Falsification Ledger** | Re-introducing failed tweaks; leaking secrets/paths; unmapped config drift | `akribeia audit` & `report` (`audit.py`, `report.py`) |
+Benchmark-driven agent research implicitly models an **Unmanned Closed Exam** (*clean Turn-1 repo & spec → additive prompt/tool scaffolding → automated test oracle at completion*). Real-world longitudinal collaboration violates all three premises simultaneously:
+
+### Law 1 — Streaming Intent & Pre-Prompt Entry Inertia (Shatters Static $t=0$ Spec)
+- **Empirical finding:** Humans launched `63.0%–78.1%` of exploratory runs from rootless `/tmp` workspaces (`2.16×` higher tool failure rate across runtimes), and explicit Markdown prompt prohibitions failed to halve the habit (`H-017` refuted, `F-008`) because workspace selection precedes prompt construction. Furthermore, blind `20`-session human calibration (`EXP-0018`, $\kappa = 0.30$, sensitivity band `[0.10, 0.40] < 0.60`) revealed that **`60%` of non-lexical `Esc` aborts were mid-stream additive context appends**, not error corrections (`F-007`).
+- **Architectural consequence:** Linear chat (`one text box + Esc`) is an underspecified interaction primitive that multiplexes *concurrent context appending* with *corrective halting*, while pre-session invariants require pre-flight entry contracts (`comprehension_gate.py --mode entry`).
+
+### Law 2 — Additive Scaffolding Decay & Deterministic Control Descent (Shatters "More Prompts/Tools = Better")
+- **Empirical finding:** Wire-payload forensics overturned popular additive habits (`F-001`–`F-004`): an upstream "token-saving" prompt rewriter **inflated** Turn-1 payloads by `+9,667` chars; a global 171-tool MCP mount imposed a **`+61.8%` (`+60,223`-char)** Turn-1 tax across unrelated repos; `392 KB` nag extensions false-blocked valid remote diagnostics; and `6` crashed extensions passed unpaired negative assertions **vacuously**. By contrast, **subtractive pruning + descending control into deterministic ACI schemas (`sloppy → hashline`)** cut file-edit failures **`8.9×` (`7.21% → 0.81%`)** and lowered prompt tokens per completed session by **`-57.1%` (`28.55M → 12.24M`)**.
+- **Architectural consequence:** Equal evidence favors deletion (`D-006`). Constraints that must hold across `150k+` tokens belong in deterministic schemas and positive-witness wire gates (`payload_gate.py`), not longer prompt prose.
+
+### Law 3 — The `150:1` Comprehension-Debt Cliff & `41.6%` N-of-1 Autocorrelation Illusion (Shatters Post-Hoc Vibe Evaluation)
+- **Empirical finding:** In unbounded `465`-turn autonomy (`1.23M` internal reasoning chars compressed into `8.2K` visible chars — **`149.9:1`**), generation succeeds while human causal mental models collapse across five localized mechanisms (`M1–M5`: unfrozen mock assumptions, cross-source provenance mixing, raw-vs-rendered observation mismatch, coined hedged non-verdicts such as `可信-不能判定`, and `26,000`-word mixed dumps). At the cross-session level, Monte Carlo modeling (`seed=42`, `1,000` trials) proved that realistic single-developer task autocorrelation ($\rho = 0.7, N = 40$) inflates naive `Before/After` Type I false positives to **`41.6%`**, whereas **Seeded Randomized Alternating Paired Permutation** restores **`5.6%` FP** (`78.3%` power).
+- **Architectural consequence:** Autonomous handoffs must separate concise binary decision briefs (`delivery/`) from anchored evidence trails (`audit/`, `comprehension_gate.py --mode exit`), and reversible harness changes must be evaluated via randomized paired alternation (`nof1_experiment.py`).
+
+## 3. Epistemological Premise: Dual Measurement Error & The Geometric Circle
+
+Following Aristotle's *akribeia* (*Nicomachean Ethics* I.3 — demanding the exact rigor a noisy medium permits without feigning Platonic zero error), this program models **both** AI proxies and rapid human judgments as carrying irreducible error ($\hat{y} = y^* + \varepsilon$):
+
+- **Observer Bandwidth Trade-Off:** Slicing a 500-turn trajectory into a 1-line snippet allows fast human calibration (`20` sessions in `77` seconds) at the cost of `~5%–15%` context-loss noise (directly observed when a self-typo endorsement was clicked as an AI repair in `EXP-0018`); replaying full 18 MB transcripts preserves trajectory momentum but collapses human sample throughput ($N \to 1$).
+- **Asymptotic Progress via Falsification:** Like machining a physical circle ($x^2 + y^2 = r^2$ is exact in definition, never zero-tolerance in matter), human–agent alignment has no static "solved" endpoint. Progress operates by testing calibration across **sensitivity intervals**, resisting both sycophantic overfitting to single human slips and Goodhart drift on uncalibrated scalars, and **permanently archiving falsified practices** (`reports/falsification-register.md`).
+
+## 4. Normative Four-Stage Research Workflow
 
 ```mermaid
 flowchart LR
-  subgraph L1["Loop 1 · Single-Run Guardrails (One 500-Turn Task)"]
-    E1["1. Entry Contract<br/>akribeia contract --mode entry<br/>block /tmp, freeze scope & sources"] --> E2["2. Wire-Payload Gate<br/>akribeia gate<br/>requires_witness + cache SHA + MCP cap"]
-    E2 --> E3["3. Dual-Track Exit Gate<br/>akribeia contract --mode exit<br/>concise delivery/ + anchored audit/"]
-  end
-
-  subgraph L2["Loop 2 · Cross-Session Scientific Evolution (1,100+ Sessions)"]
-    S1["4. Privacy-Safe Trace Audit<br/>akribeia trace<br/>OMP / Claude Code / Codex JSONL"] --> S2["5. Seeded N-of-1 Paired Test<br/>akribeia experiment<br/>5.6% FP vs 41.6% naive A/B"]
-    S2 --> S3["6. Claim & Falsification Ledger<br/>akribeia audit / report<br/>keep wins; archive F-001..F-008 losses"]
-  end
-
-  E3 -->|"real daily traces"| S1
-  S3 -->|"surviving minimal rules"| E1
+  S1["Stage I · Falsifiable Hypothesis<br/>claims/*.toml + taxonomy.md<br/>name edge · fault · mode & falsifier"] --> S2["Stage II · Corpus & Blind Calibration<br/>1,104 real traces + N=20 human audit<br/>with sensitivity intervals"]
+  S2 --> S3["Stage III · Minimal Reference Prototype<br/>zero-dep stdlib scripts/<br/>verify wire delivery & invariants"]
+  S3 --> S4["Stage IV · Longitudinal Check & Ledger<br/>promote verified gains or archive<br/>refutations in F-001..F-008"]
+  S4 --> S1
 ```
 
-## 3. Working With Measurement Error on Both Sides
+1. **No speculative tooling ahead of the research question (`D-012`, `D-013`).**
+2. **No probabilistic LLM judge in interactive guardrails (`D-002`);** uncalibrated heuristics ($\kappa < 0.60$) cannot promote claims.
+3. **Human sovereignty over acceptance (`D-014`, `LIT-016`);** refuted hypotheses stay in the repository permanently.
 
-The Greek name *akribeia* (ἀκρίβεια — Aristotle, *Nicomachean Ethics* I.3) means **demanding the exact precision a noisy reality allows, without pretending zero error exists**.
-
-Like a geometric circle ($x^2 + y^2 = r^2$) that is exact in definition yet always carries a non-zero machining tolerance in physical material, **both AI metrics and human quick judgments carry non-zero error**:
-
-- **AI proxies drift if left unchecked:** Surface keyword + `Esc`-abort counts failed blind `20`-session human calibration (`Cohen's κ = 0.30 < 0.60`; `F-007`) because in a linear chat window, `60%` of non-keyword `Esc` interrupts are simply the human **appending an extra link or instruction mid-stream**, not halting an error.
-- **Human rapid labels also carry snippet-compression noise:** Compressing a multi-hundred-turn session into a 1-line snippet lets a human label `20` turns in `77` seconds, at the cost of ~`5%–15%` context-loss slips (e.g., clicking a self-typo correction as an AI error). Akribeia therefore tests calibration across **sensitivity intervals** (`κ ∈ [0.10, 0.40]`) rather than trusting a single point estimate or blindly overfitting to noisy clicks.
-- **Progress works by shaving off clear errors:** You cannot guess the perfect agent setup in one shot, so you advance by **falsifying and deleting practices that measurably add cost or illusion** (`reports/falsification-register.md`) while keeping human sovereignty over every accepted change (`D-014`).
-
-## 4. Three Hard Design Rules
-
-1. **No LLM judge in the live guardrail path (`D-002`).** All interactive gates (`contract`, `gate`, `audit`) are deterministic stdlib Python running in milliseconds.
-2. **Deletion beats addition at equal evidence (`D-006`).** Any plugin, prompt rule, or MCP mount that fails its falsifier is removed and logged in [`reports/falsification-register.md`](../reports/falsification-register.md).
-3. **Theory and code stay 1-to-1 (`D-012`, `D-013`).** No speculative dependencies (`dependencies = []`), and no abstract claim in documentation without a matching check or ledger record.
-
-See [`docs/theory.md`](theory.md) for literature anchors, [`docs/method.md`](method.md) for ledger schemas, and [`docs/program.md`](program.md) for current roadmap status.
+See [`docs/theory.md`](theory.md) for literature anchors, [`docs/method.md`](method.md) for ledger schemas, and [`docs/program.md`](program.md) for open hypotheses.

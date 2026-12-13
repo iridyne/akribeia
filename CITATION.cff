@@ -1,12 +1,12 @@
 cff-version: 1.2.0
-title: "Akribeia — Meta-Level Human–AI Co-Evolution & Epistemic Verification Prototype"
-message: "If you use this research prototype or its ledgers, cite it as below."
+title: "Akribeia — Why Benchmark-Era Agent Harness Assumptions Collapse in Real Longitudinal Human–AI Collaboration"
+message: "If you cite this empirical study, falsification ledger, or reference prototype, please use the metadata below."
 type: software
-version: "0.5.0"
+version: "0.5.1"
 date-released: "2026-12-13"
 license: MIT
 repository-code: "https://github.com/iridyne/akribeia"
 url: "https://github.com/iridyne/akribeia"
 authors:
   - name: "Iridyne"
-abstract: "Akribeia (Ancient Greek: exactness calibrated to the nature of the inquiry) is a theoretical and empirical research prototype for meta-level human–AI co-evolution in long-horizon agent collaboration, combining a machine-checked falsification ledger, 1,100+-session longitudinal telemetry, N-of-1 autocorrelation control, and zero-dependency wire-payload verification."
+abstract: "Akribeia is an empirical study, machine-checked falsification ledger, and zero-dependency Python 3.12+ reference prototype across 1,104 real coding and research sessions (131,687 tool calls, 24.58B prompt tokens), establishing three laws where closed-exam agent benchmark assumptions break down in real human-AI collaboration."

@@ -320,3 +320,13 @@ claims = ["D-002", "D-006", "D-012", "D-013", "H-014", "H-017", "H-018"]
 status = "decision"
 evidence = "EXP-0016, EXP-0019, EXP-0020"
 notes = "25/25 stdlib unit tests passing; every architectural box in README.md and co-evolution.md now maps 1-to-1 to an executable CLI subcommand."
+
+[[change]]
+id = "M-033"
+date = "2026-12-13"
+target = "README.md, docs/co-evolution.md, docs/assets/co-evolution-model.svg, CITATION.cff, pyproject.toml"
+value = "Reframe top-level narrative as a Wind-Tunnel empirical study and minimal reference prototype (v0.5.1): organize all 1,104-session findings around the collapse of three Unmanned Closed-Exam benchmark assumptions (Law 1 Streaming Intent & Entry Inertia, Law 2 Additive Decay & Control Descent, Law 3 150:1 Comprehension Cliff & 41.6% N-of-1 Autocorrelation Illusion), placing stdlib scripts strictly as reproducible research instruments."
+claims = ["D-006", "D-012", "D-013", "H-014", "H-015", "H-016", "H-017", "H-018"]
+status = "decision"
+evidence = "EXP-0016, EXP-0017, EXP-0018, EXP-0019"
+notes = "Eliminates CLI-utility product framing; aligns visual diagram, charter, and citation metadata around the primary meta-level research contribution."
