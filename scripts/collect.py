@@ -1,8 +1,8 @@
-"""OMP adapter for PCH.
+"""OMP session-store adapter for Akribeia.
 
 Run inside an OMP eval kernel:
 
-    %load ~/Projects/proof-carrying-harness/scripts/collect.py
+    %load ~/Projects/akribeia/scripts/collect.py
 
 It uses the sanctioned session_query tool, writes data/metrics-<date>.json,
 and prints a summary. It never reads raw session files.
@@ -21,7 +21,7 @@ from datetime import date, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
-PCH_HOME = Path(os.environ.get("PCH_HOME", Path.home() / "Projects" / "proof-carrying-harness"))
+PCH_HOME = Path(os.environ.get("AKRIBEIA_HOME", os.environ.get("PCH_HOME", Path.home() / "Projects" / "akribeia")))
 WINDOW_DAYS = int(os.environ.get("PCH_WINDOW_DAYS", "30"))
 MAX_SIDS_PER_QUERY = 50
 

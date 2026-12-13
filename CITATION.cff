@@ -9,4 +9,4 @@ repository-code: "https://github.com/iridyne/akribeia"
 url: "https://github.com/iridyne/akribeia"
 authors:
   - name: "Iridyne"
-abstract: "Akribeia is an empirical study, machine-checked falsification ledger, and zero-dependency Python 3.12+ reference prototype across 1,104 real coding and research sessions (131,687 tool calls, 24.58B prompt tokens), establishing three laws where closed-exam agent benchmark assumptions break down in real human-AI collaboration."
+abstract: "Akribeia is an empirical trace study, machine-checked falsification ledger, and zero-dependency Python 3.12+ reference prototype across 1,104 real coding and research sessions (131,687 tool calls, 24.58B prompt tokens), establishing three empirical findings where closed-exam agent benchmark assumptions break down in real human-AI collaboration."

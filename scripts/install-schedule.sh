@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Install the weekly PCH review as a macOS LaunchAgent (Mondays, 09:00).
+# Install the weekly Akribeia review as a macOS LaunchAgent (Mondays, 09:00).
 set -euo pipefail
 
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"

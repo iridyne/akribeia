@@ -7,7 +7,7 @@ REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$REPO"
 export PATH="$HOME/.local/bin:/opt/homebrew/bin:/usr/local/bin:$PATH"
 
-# ponytail: PCH_PROBE is a test hook so the pass path is runnable while delivery is broken.
+# PCH_PROBE overrides the probe script path during deterministic testing.
 PROBE="${PCH_PROBE:-$REPO/adapters/omp/prompt-assert.ts}"
 
 OUT="$(omp -p "Reply with the single word: ok" --no-title --no-session -e "$PROBE" 2>&1)"

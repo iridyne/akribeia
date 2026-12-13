@@ -3,7 +3,7 @@
 Generated from `claims/`, `mapping/`, `experiments/`, and `incidents/` by `scripts/report.py`.
 Do not edit by hand. Run `python3 scripts/report.py --write`.
 
-**Coverage:** 33/33 changes mapped to a claim (100%).
+**Coverage:** 34/34 changes mapped to a claim (100%).
 
 ## Literature claims
 
@@ -59,7 +59,7 @@ Do not edit by hand. Run `python3 scripts/report.py --write`.
 | D-003 | The machine configuration is the source of truth. Upstream repositories are read-only references. | owner decision |
 | D-004 | Automated changes are proposed as pull requests. Nothing auto-merges. | owner decision + LIT-016 |
 | D-005 | The public repository contains no secrets, no raw prompts, no private hosts, and no home-directory paths. | owner decision |
-| D-006 | Prefer deletion over addition at equal evidence. | Ponytail heuristic |
+| D-006 | Prefer deletion over addition at equal evidence. | owner decision (Occam's razor) |
 | D-007 | Express model-facing policy as natural-language documents first; use code only for checks that must be deterministic. | LIT-009 |
 | D-008 | One variable per experiment. Bundle changes only as exploratory work that cannot promote a claim. | method decision |
 | D-009 | Verify target identity before any external or destructive action. | owner decision + LIT-001 |
@@ -106,6 +106,7 @@ Do not edit by hand. Run `python3 scripts/report.py --write`.
 | M-031 | scripts/delivery-check.sh, prompts/weekly-review.md, scripts/audit.py, incidents/incidents.toml, README.md, docs/assets/co-evolution-model.svg, CITATION.cff, pyproject.toml | decision | D-005, D-010, D-012, D-014, H-013 | EXP-0015 |
 | M-032 | scripts/comprehension_gate.py, scripts/nof1_experiment.py, scripts/akribeia.py, examples/demo-contracts/, examples/demo-experiments/, tests/test_akribeia.py, .github/workflows/validate.yml, docs/co-evolution.md, docs/program.md, README.md, docs/assets/co-evolution-model.svg, pyproject.toml, CITATION.cff | decision | D-002, D-006, D-012, D-013, H-014, H-017, H-018 | EXP-0016, EXP-0019, EXP-0020 |
 | M-033 | README.md, docs/co-evolution.md, docs/assets/co-evolution-model.svg, CITATION.cff, pyproject.toml | decision | D-006, D-012, D-013, H-014, H-015, H-016, H-017, H-018 | EXP-0016, EXP-0017, EXP-0018, EXP-0019 |
+| M-034 | README.md, README.zh-CN.md, docs/co-evolution.md, docs/assets/co-evolution-model.svg, docs/prior-art.md, claims/decisions.toml, adapters/omp/README.md, scripts/collect.py, scripts/audit.py, scripts/delivery-check.sh, scripts/weekly.sh, scripts/install-schedule.sh, CITATION.cff | decision | D-005, D-006, D-012, D-014 |  |
 
 ## Experiments
 

@@ -1,6 +1,6 @@
 # OMP adapter
 
-This directory connects PCH to the OMP agent runtime used by the author. It is an adapter, not a requirement: the method works with any runtime that can expose session metrics and prompt payloads.
+This directory connects Akribeia to the OMP agent runtime used by the author. It is an adapter, not a requirement: the method works with any runtime that can expose session metrics and prompt payloads.
 
 ## Files
 
@@ -12,7 +12,7 @@ This directory connects PCH to the OMP agent runtime used by the author. It is a
 ```bash
 cd /path/to/a/repo/with/AGENTS.md
 omp -p "Reply with the single word: ok" --no-title --no-session \
-  -e /path/to/pch/adapters/omp/prompt-assert.ts
+  -e /path/to/akribeia/adapters/omp/prompt-assert.ts
 ```
 
 All lines must be `true`. A `false` means the rule is not in the payload; a startup warning about a replacement target means the host prompt drifted. Fix the rule before measuring anything.
@@ -24,7 +24,7 @@ All lines must be `true`. A `false` means the rule is not in the payload; a star
 Inside an OMP eval cell:
 
 ```python
-%load /path/to/pch/scripts/collect.py
+%load /path/to/akribeia/scripts/collect.py
 ```
 
 The collector uses the sanctioned `session_query` tool, never raw session files. Output stays in `data/`, which is gitignored.

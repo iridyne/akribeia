@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate the PCH ledgers: schema, references, coverage, and secret hygiene.
+"""Validate the Akribeia ledgers: schema, references, coverage, and secret hygiene.
 
 Standard library only. Exit code 1 on any error.
 

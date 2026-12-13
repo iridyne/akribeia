@@ -330,3 +330,13 @@ claims = ["D-006", "D-012", "D-013", "H-014", "H-015", "H-016", "H-017", "H-018"
 status = "decision"
 evidence = "EXP-0016, EXP-0017, EXP-0018, EXP-0019"
 notes = "Eliminates CLI-utility product framing; aligns visual diagram, charter, and citation metadata around the primary meta-level research contribution."
+
+[[change]]
+id = "M-034"
+date = "2026-12-13"
+target = "README.md, README.zh-CN.md, docs/co-evolution.md, docs/assets/co-evolution-model.svg, docs/prior-art.md, claims/decisions.toml, adapters/omp/README.md, scripts/collect.py, scripts/audit.py, scripts/delivery-check.sh, scripts/weekly.sh, scripts/install-schedule.sh, CITATION.cff"
+value = "Editorial & hygiene tightening: remove defensive 'not a SaaS product' disclaimers and apologetic meta-commentary; calibrate single-developer 'Law 1/2/3' claims to 'Finding 1/2/3'; add symmetric Chinese README.zh-CN.md; replace unanchored insider heuristic label in D-006 with Occam's razor; fix legacy proof-carrying-harness/PCH paths and docstrings."
+claims = ["D-005", "D-006", "D-012", "D-014"]
+status = "decision"
+evidence = ""
+notes = "Preserves 100% ledger mapping (34/34) and 25/25 stdlib unit tests."

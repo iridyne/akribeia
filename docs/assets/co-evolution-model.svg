@@ -30,7 +30,7 @@
   <!-- COLUMN 1: LAW 1 (x=24..416, w=392, h=330) -->
   <rect x="24" y="66" width="392" height="330" rx="8" fill="#161B22" stroke="#30363D" stroke-width="1.2"/>
   <rect x="24" y="66" width="392" height="4" rx="2" fill="#58A6FF"/>
-  <text x="38" y="91" fill="#79C0FF" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.8" font-weight="700">LAW 1 · STREAMING INTENT &amp; ENTRY INERTIA</text>
+  <text x="38" y="91" fill="#79C0FF" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.8" font-weight="700">FINDING 1 · STREAMING INTENT &amp; ENTRY INERTIA</text>
 
   <!-- Shattered Myth 1 -->
   <rect x="38" y="102" width="364" height="44" rx="5" fill="#2A1215" stroke="#DA3633" stroke-width="1"/>
@@ -57,7 +57,7 @@
   <!-- COLUMN 2: LAW 2 (x=444..836, w=392, h=330) -->
   <rect x="444" y="66" width="392" height="330" rx="8" fill="#161B22" stroke="#30363D" stroke-width="1.2"/>
   <rect x="444" y="66" width="392" height="4" rx="2" fill="#39C5CF"/>
-  <text x="458" y="91" fill="#56D4DD" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.8" font-weight="700">LAW 2 · ADDITIVE DECAY &amp; CONTROL DESCENT</text>
+  <text x="458" y="91" fill="#56D4DD" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.8" font-weight="700">FINDING 2 · ADDITIVE DECAY &amp; CONTROL DESCENT</text>
 
   <!-- Shattered Myth 2 -->
   <rect x="458" y="102" width="364" height="44" rx="5" fill="#2A1215" stroke="#DA3633" stroke-width="1"/>
@@ -84,7 +84,7 @@
   <!-- COLUMN 3: LAW 3 (x=864..1256, w=392, h=330) -->
   <rect x="864" y="66" width="392" height="330" rx="8" fill="#161B22" stroke="#30363D" stroke-width="1.2"/>
   <rect x="864" y="66" width="392" height="4" rx="2" fill="#A371F7"/>
-  <text x="878" y="91" fill="#D2A8FF" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.8" font-weight="700">LAW 3 · 150:1 COMPREHENSION CLIFF &amp; N-OF-1 NOISE</text>
+  <text x="878" y="91" fill="#D2A8FF" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.8" font-weight="700">FINDING 3 · 150:1 COMPREHENSION CLIFF &amp; N-OF-1 NOISE</text>
 
   <!-- Shattered Myth 3 -->
   <rect x="878" y="102" width="364" height="44" rx="5" fill="#2A1215" stroke="#DA3633" stroke-width="1"/>
@@ -110,7 +110,7 @@
 
   <!-- ==================== ROW 2: WIND-TUNNEL RESEARCH METHOD (y=412..546, h=134) ==================== -->
   <rect x="24" y="412" width="1232" height="134" rx="8" fill="#161B22" stroke="#30363D" stroke-width="1.2"/>
-  <text x="40" y="435" fill="#E3B341" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.8" font-weight="700">WIND-TUNNEL RESEARCH METHODOLOGY · HYPOTHESIS &amp; CORPUS PROOF FIRST, MINIMAL STDLIB PROTOTYPE SECOND (docs/co-evolution.md)</text>
+  <text x="40" y="435" fill="#E3B341" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.8" font-weight="700">FOUR-STAGE RESEARCH METHODOLOGY · HYPOTHESIS &amp; CORPUS PROOF FIRST, MINIMAL STDLIB PROTOTYPE SECOND (docs/co-evolution.md)</text>
 
   <rect x="40" y="448" width="276" height="84" rx="6" fill="#0D1117" stroke="#58A6FF" stroke-width="1"/>
   <text x="52" y="467" fill="#79C0FF" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.3" font-weight="700">STAGE I · Falsifiable Claim</text>
@@ -131,7 +131,7 @@
   <rect x="660" y="448" width="276" height="84" rx="6" fill="#0D1117" stroke="#3FB950" stroke-width="1"/>
   <text x="672" y="467" fill="#7EE787" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.3" font-weight="700">STAGE III · Reference Prototype</text>
   <text x="672" y="485" fill="#C9D1D9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10">Encode minimal deterministic checks</text>
-  <text x="672" y="501" fill="#C9D1D9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10">so every law is reproducible in &lt;1s.</text>
+  <text x="672" y="501" fill="#C9D1D9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10">so every finding is reproducible in &lt;1s.</text>
   <text x="672" y="520" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.2">Python 3.12+ stdlib · 25/25 unit tests</text>
 
   <line x1="936" y1="490" x2="962" y2="490" stroke="#3FB950" stroke-width="2" marker-end="url(#arr-green)"/>
@@ -140,7 +140,7 @@
   <text x="978" y="467" fill="#E3B341" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.3" font-weight="700">STAGE IV · Falsification Ledger</text>
   <text x="978" y="485" fill="#C9D1D9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10">Verify longitudinal movement; keep</text>
   <text x="978" y="501" fill="#C9D1D9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10">refuted ideas in public register.</text>
-  <text x="978" y="520" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.2">audit.py · 33/33 mapped · F-001..F-008</text>
+  <text x="978" y="520" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.2">audit.py · 34/34 mapped · F-001..F-008</text>
 
   <!-- ==================== ROW 3: GIT-DIFF EMPIRICAL LEDGER (y=562..842, h=280) ==================== -->
 

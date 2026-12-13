@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Weekly PCH loop: deterministic audit/report, then one batch reviewer pass.
+# Weekly Akribeia loop: deterministic audit/report, delivery gate, then one batch reviewer pass.
 set -euo pipefail
 
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"

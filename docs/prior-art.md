@@ -55,7 +55,7 @@ Takeaway: optimization without a validation set is overfitting with extra steps.
 | **OpenTelemetry GenAI semantic conventions** | Standard attribute names for agent spans (`gen_ai.operation.name`, `gen_ai.provider.name`, `gen_ai.agent.name`, `gen_ai.conversation.id`), model, usage, and errors. | **Adopt the naming where the local data maps cleanly.** Do not force a full OTel pipeline into a single-user macOS setup. If we later export traces, use the convention. |
 | **HAL cost accounting** | Report cost and tokens alongside success; a Pareto frontier, not a single score. | **Adopt.** Every experiment records tokens and wall-clock cost. |
 
-## 6. What this changed in PCH
+## 6. What this changed in Akribeia
 
 The review changed five things:
 
