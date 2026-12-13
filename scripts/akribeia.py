@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Unified CLI for Akribeia. Zero runtime dependencies.
+"""Reproducibility and reference-prototype runner for the Akribeia research ledger (zero runtime dependencies).
 
     akribeia contract   --mode {entry,exit} ... | --selftest
     akribeia gate       --contract CONTRACT --payload PAYLOAD [--baseline-payload B] [--json]

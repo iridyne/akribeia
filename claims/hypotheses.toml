@@ -63,14 +63,14 @@ notes = "Lag is measured from the first occurrence to the report that names it."
 [[claim]]
 id = "H-006"
 statement = "For this model class, a rule-layer edit has higher leverage per token than an extension-code change."
-status = "hypothesis"
+status = "contested"
 confidence = "low"
 source = "local"
 scope = "DeepSeek-class model with deterministic extensions"
 experiment = "EXP-0006"
 metric = "effect_size_per_1k_prompt_tokens"
 falsifier = "Extension changes show a larger median effect at equal token cost across five interventions."
-notes = "Effect size is the relative change in the target metric; token cost includes the delta sent per prompt."
+notes = "Contested by Stage IV longitudinal evidence (hashline ACI schema cut edit failures 8.9x while Markdown /tmp ban F-008 failed); EXP-0006 tests the crossover boundary between discourse rules (H-001) and structural schema/hook invariants."
 
 [[claim]]
 id = "H-007"
@@ -169,6 +169,18 @@ falsifier = "Rand-Alt Perm exceeds 10% Type I error at rho=0.7, or Before/After 
 notes = "Verified via scripts/nof1_power.py --seed 42 --trials 1000 (reports/2026-11-24-nof1-power-study.md)."
 
 [[claim]]
+id = "H-015"
+statement = "Requiring every negative wire-payload assertion to declare a positive witness assertion (requires_witness) prevents vacuous passes when the guarded extension fails to load (INC-0006)."
+status = "supported"
+confidence = "high"
+source = "local oracle verification (EXP-0017) + INC-0006"
+scope = "deterministic wire-payload contracts (OpenAI, Anthropic, OMP)"
+experiment = "EXP-0017"
+metric = "vacuous_pass_rate, schema_rejection_rate"
+falsifier = "A negative-only contract is accepted by payload_gate.py, or a negative assertion passes while its positive witness fails."
+notes = "Verified by scripts/payload_gate.py --selftest and tests/test_akribeia.py."
+
+[[claim]]
 id = "H-016"
 statement = "Human-agent friction is measurable from session traces: repair turns per completed session, computed from a text heuristic, agrees with the human's own re-steer labels closely enough to steer experiments."
 status = "refuted"
@@ -205,13 +217,26 @@ falsifier = "No >=50% reduction in multi-turn post-run repair cascades across 20
 notes = "Targets comprehension debt at the entry and exit fault-lines identified in Stage II micro-mechanism forensics."
 
 [[claim]]
-id = "H-015"
-statement = "Requiring every negative wire-payload assertion to declare a positive witness assertion (requires_witness) prevents vacuous passes when the guarded extension fails to load (INC-0006)."
-status = "supported"
-confidence = "high"
-source = "local oracle verification (EXP-0017) + INC-0006"
-scope = "deterministic wire-payload contracts (OpenAI, Anthropic, OMP)"
-experiment = "EXP-0017"
-metric = "vacuous_pass_rate, schema_rejection_rate"
-falsifier = "A negative-only contract is accepted by payload_gate.py, or a negative assertion passes while its positive witness fails."
-notes = "Verified by scripts/payload_gate.py --selftest and tests/test_akribeia.py."
+id = "H-019"
+statement = "Separating linear chat's single Esc-abort input into two explicitly typed interaction channels — non-destructive in-flight context append versus corrective rollback interrupt — eliminates >=70% of mid-stream abort false-positive friction flags and lifts human-calibrated friction observability above Cohen's kappa >= 0.60."
+status = "hypothesis"
+confidence = "low"
+source = "Finding 1 channel-multiplexing refutation (EXP-0018, F-007) + docs/co-evolution.md"
+scope = "long-horizon interactive coding and research sessions (>=10 assistant turns)"
+experiment = "EXP-0021"
+metric = "friction_observability_kappa, unnecessary_stream_restart_rate"
+falsifier = "Blind 20-session human calibration under typed append/halt channels remains below Cohen's kappa 0.60, or unnecessary turn-restart token waste drops by less than 50%."
+notes = "Directly operationalizes the 60% additive-append vs 40% corrective-halt split discovered in EXP-0018."
+
+[[claim]]
+id = "H-020"
+statement = "Assigning every newly proposed natural-language rule or skill a mandatory 20-session randomized alternating trial TTL — with automatic retirement upon failing its paired sign-flip permutation falsifier (alpha=0.05) or exceeding a +10% Turn-1 token budget — bounds cumulative Turn-1 prompt growth below +15% over 90 days without degrading named-project tool reliability."
+status = "hypothesis"
+confidence = "low"
+source = "Finding 2 additive-decay forensics (F-001..F-003, F-008) + Finding 3 N-of-1 permutation design (H-014)"
+scope = "longitudinal single-developer harness evolution over >=60 sessions"
+experiment = "EXP-0022"
+metric = "turn1_payload_char_growth, named_project_tool_error_rate, retired_rule_share"
+falsifier = "Cumulative Turn-1 payload chars grow >15% over 90 days without a >=20% relative drop in tool error rate, or automatic TTL retirement degrades named-project tool error rate by >1.5 percentage points."
+notes = "Tests Darwinian subtractive selection against the industry default of monotonic rule/memory accumulation."
+

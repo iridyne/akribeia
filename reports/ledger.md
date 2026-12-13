@@ -3,7 +3,7 @@
 Generated from `claims/`, `mapping/`, `experiments/`, and `incidents/` by `scripts/report.py`.
 Do not edit by hand. Run `python3 scripts/report.py --write`.
 
-**Coverage:** 34/34 changes mapped to a claim (100%).
+**Coverage:** 35/35 changes mapped to a claim (100%).
 
 ## Literature claims
 
@@ -36,7 +36,7 @@ Do not edit by hand. Run `python3 scripts/report.py --write`.
 | H-003 | hypothesis | Delivering a shared rule to main and subagents (target: *) improves adherence compared with delivering it only to the main session. | EXP-0003 | No measurable difference between the two delivery targets after 30 subagent runs. |
 | H-004 | hypothesis | For interactive guardrails, deterministic checks beat LLM judges on latency and one-shot completion; LLM judges belong in the weekly batch lane. | EXP-0004 | A judge lane that improves one-shot rate without increasing p95 latency by more than 1 second. |
 | H-005 | hypothesis | A weekly batch review catches regressions with acceptable lag and less noise than per-turn review. | EXP-0005 | A regression survives more than two weekly cycles, or more than half of flagged regressions are false alarms. |
-| H-006 | hypothesis | For this model class, a rule-layer edit has higher leverage per token than an extension-code change. | EXP-0006 | Extension changes show a larger median effect at equal token cost across five interventions. |
+| H-006 | contested | For this model class, a rule-layer edit has higher leverage per token than an extension-code change. | EXP-0006 | Extension changes show a larger median effect at equal token cost across five interventions. |
 | H-007 | hypothesis | The isolation nudge must treat the local writer roles (task, sonic, hard-task) as writers, or concurrent writes go unreminded. | EXP-0007 | No concurrent-write event in 30 days, or the nudge fires on read-only roles. |
 | H-008 | refuted | Keeping the native bash interceptor alongside the pty lane reduces routing violations without blocking legitimate commands. | EXP-0008 | False blocks rise above 2% of calls, or the interceptor catches nothing the pty lane misses in 30 days. |
 | H-009 | hypothesis | Wording-level prompt replacements that remove a specific ambiguity reduce the corresponding misread without side effects. | EXP-0009 | The misread persists at the same rate after the replacement, or a new misread appears in the same passage. |
@@ -49,6 +49,8 @@ Do not edit by hand. Run `python3 scripts/report.py --write`.
 | H-016 | refuted | Human-agent friction is measurable from session traces: repair turns per completed session, computed from a text heuristic, agrees with the human's own re-steer labels closely enough to steer experiments. | EXP-0018 | Spearman agreement below 0.7 on 20 labeled sessions, or the heuristic cannot label at least 80% of sessions. |
 | H-017 | refuted | A natural-language prohibition in repository/agent instructions alone ('do not run multi-turn tasks in ephemeral /tmp directories') reduces the ephemeral --private-tmp-- session share by at least 50% without an entry-point protocol or working-directory gate. | EXP-0019 | Ephemeral --private-tmp-- share drops by less than 50% relative after >=20 post-rule sessions, while retaining >1.5x higher tool error rate than named-project sessions. |
 | H-018 | hypothesis | Pairing a 30-second entry intent-contract freeze (target scope, source-isolation boundary, output perspective) with dual-track delivery/ vs audit/ exit separation reduces post-run human repair cascades in high-autonomy (>=50-turn) sessions by at least 50% within a <=15% token-cost overhead. | EXP-0020 | No >=50% reduction in multi-turn post-run repair cascades across 20 seeded alternating high-autonomy sessions, or prompt tokens per completed session increase by >15%. |
+| H-019 | hypothesis | Separating linear chat's single Esc-abort input into two explicitly typed interaction channels — non-destructive in-flight context append versus corrective rollback interrupt — eliminates >=70% of mid-stream abort false-positive friction flags and lifts human-calibrated friction observability above Cohen's kappa >= 0.60. | EXP-0021 | Blind 20-session human calibration under typed append/halt channels remains below Cohen's kappa 0.60, or unnecessary turn-restart token waste drops by less than 50%. |
+| H-020 | hypothesis | Assigning every newly proposed natural-language rule or skill a mandatory 20-session randomized alternating trial TTL — with automatic retirement upon failing its paired sign-flip permutation falsifier (alpha=0.05) or exceeding a +10% Turn-1 token budget — bounds cumulative Turn-1 prompt growth below +15% over 90 days without degrading named-project tool reliability. | EXP-0022 | Cumulative Turn-1 payload chars grow >15% over 90 days without a >=20% relative drop in tool error rate, or automatic TTL retirement degrades named-project tool error rate by >1.5 percentage points. |
 
 ## Decisions
 
@@ -107,6 +109,7 @@ Do not edit by hand. Run `python3 scripts/report.py --write`.
 | M-032 | scripts/comprehension_gate.py, scripts/nof1_experiment.py, scripts/akribeia.py, examples/demo-contracts/, examples/demo-experiments/, tests/test_akribeia.py, .github/workflows/validate.yml, docs/co-evolution.md, docs/program.md, README.md, docs/assets/co-evolution-model.svg, pyproject.toml, CITATION.cff | decision | D-002, D-006, D-012, D-013, H-014, H-017, H-018 | EXP-0016, EXP-0019, EXP-0020 |
 | M-033 | README.md, docs/co-evolution.md, docs/assets/co-evolution-model.svg, CITATION.cff, pyproject.toml | decision | D-006, D-012, D-013, H-014, H-015, H-016, H-017, H-018 | EXP-0016, EXP-0017, EXP-0018, EXP-0019 |
 | M-034 | README.md, README.zh-CN.md, docs/co-evolution.md, docs/assets/co-evolution-model.svg, docs/prior-art.md, claims/decisions.toml, adapters/omp/README.md, scripts/collect.py, scripts/audit.py, scripts/delivery-check.sh, scripts/weekly.sh, scripts/install-schedule.sh, CITATION.cff | decision | D-005, D-006, D-012, D-014 |  |
+| M-035 | claims/hypotheses.toml, experiments/experiments.toml, ledger/belief_updates.jsonl, README.md, README.zh-CN.md, docs/program.md, docs/assets/co-evolution-model.svg, pyproject.toml, CITATION.cff, scripts/akribeia.py | decision | D-006, D-008, D-012, H-001, H-006, H-018, H-019, H-020 | EXP-0006, EXP-0011, EXP-0018, EXP-0019, EXP-0020, EXP-0021, EXP-0022 |
 
 ## Experiments
 
@@ -132,6 +135,8 @@ Do not edit by hand. Run `python3 scripts/report.py --write`.
 | EXP-0018 | complete | H-016 | repair_turn_precision, repair_turn_recall, spearman_vs_human_labels | Spearman below 0.7, or the heuristic leaves more than 20% of sessions unlabelable. |
 | EXP-0019 | complete | H-017 | private_tmp_session_share, private_tmp_vs_named_tool_error_ratio | Ephemeral --private-tmp-- share drops by less than 50% relative after >=20 sessions while retaining >1.5x higher tool error rate than named projects. |
 | EXP-0020 | planned | H-018 | post_run_repair_cascade_rate, prompt_tokens_per_completed_session | No >=50% reduction in post-run multi-turn repair cascades, or prompt tokens per completed session rise by >15%. |
+| EXP-0021 | planned | H-019 | friction_observability_kappa, unnecessary_stream_restart_rate | Cohen's kappa against blind human repair judgments stays <0.60, or mid-run context appends still force full generation restarts on >50% of events. |
+| EXP-0022 | planned | H-020 | turn1_payload_char_growth, named_project_tool_error_rate, retired_rule_share | Turn-1 payload grows >15% without a >=20% relative error reduction, or named-project tool error rate worsens by >1.5pp after automatic retirements. |
 
 ## Incidents
 

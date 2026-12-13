@@ -23,7 +23,7 @@
   <circle cx="56" cy="26" r="4.5" fill="#3FB950"/>
   <text x="76" y="31" fill="#F0F6FC" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="700">AKRIBEIA (ἀκρίβεια) · WHY CLOSED-EXAM HARNESS ASSUMPTIONS FAIL IN REAL HUMAN–AI WORK</text>
   <rect x="858" y="14" width="400" height="24" rx="4" fill="#131D2E" stroke="#388BFD" stroke-width="1"/>
-  <text x="1058" y="30" text-anchor="middle" fill="#79C0FF" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.4" font-weight="600">RESEARCH STUDY &amp; PROTOTYPE · 1,104 SESSIONS · 24.58B TOKENS</text>
+  <text x="1058" y="30" text-anchor="middle" fill="#79C0FF" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.2" font-weight="600">HYPOTHESIS LEDGER &amp; PROTOTYPE · 1,104 SESSIONS · 51 CLAIMS</text>
 
   <!-- ==================== ROW 1: THREE SHATTERED MYTHS -> THREE LAWS (y=66..396, h=330) ==================== -->
 
@@ -47,12 +47,12 @@
   <text x="48" y="263" fill="#FFA198" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.8" font-weight="700">    mid-stream context appends, NOT error corrections</text>
   <text x="48" y="279" fill="#8B949E" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.5">Prompt rules cannot govern pre-session launch habits (F-007, F-008)</text>
 
-  <!-- Architectural Law 1 -->
+  <!-- Open Proposals I & II -->
   <rect x="38" y="294" width="364" height="90" rx="5" fill="#0F261A" stroke="#238636" stroke-width="1"/>
-  <text x="48" y="312" fill="#7EE787" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.1" font-weight="700">✓ Architectural Consequence &amp; Reference Mechanism</text>
-  <text x="48" y="330" fill="#C9D1D9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10">Linear chat conflates Append vs. Halt into one untyped signal;</text>
-  <text x="48" y="346" fill="#C9D1D9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10">pre-session invariants require structural pre-flight contracts.</text>
-  <text x="48" y="370" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.4">Prototype: scripts/comprehension_gate.py (--mode entry)</text>
+  <text x="48" y="312" fill="#7EE787" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="700">→ Open Proposals I &amp; II · Entry Freeze &amp; Typed Channels</text>
+  <text x="48" y="330" fill="#C9D1D9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.9">• H-019: Split untyped Esc into Append vs. Halt (target κ ≥ 0.60)</text>
+  <text x="48" y="346" fill="#C9D1D9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.9">• H-018: &lt;30s pre-flight workspace &amp; source boundary freeze</text>
+  <text x="48" y="370" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.2">EXP-0020 &amp; EXP-0021 · ref: comprehension_gate.py (entry)</text>
 
   <!-- COLUMN 2: LAW 2 (x=444..836, w=392, h=330) -->
   <rect x="444" y="66" width="392" height="330" rx="8" fill="#161B22" stroke="#30363D" stroke-width="1.2"/>
@@ -74,12 +74,12 @@
   <text x="468" y="262" fill="#7EE787" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.8" font-weight="700">    (7.21% → 0.81%) &amp; cut tokens/session by -57.1% (94.1% cache)</text>
   <text x="468" y="279" fill="#8B949E" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.5">Structured read/grep fails 5–6× less than raw shell bash (LIT-003)</text>
 
-  <!-- Architectural Law 2 -->
+  <!-- Open Proposals III & IV -->
   <rect x="458" y="294" width="364" height="90" rx="5" fill="#0F261A" stroke="#238636" stroke-width="1"/>
-  <text x="468" y="312" fill="#7EE787" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.1" font-weight="700">✓ Architectural Consequence &amp; Reference Mechanism</text>
-  <text x="468" y="330" fill="#C9D1D9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10">Equal evidence favors deletion; descend invariants out of</text>
-  <text x="468" y="346" fill="#C9D1D9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10">prompt prose into tool schemas &amp; positive-witness wire gates.</text>
-  <text x="468" y="370" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.4">Prototype: scripts/payload_gate.py (requires_witness)</text>
+  <text x="468" y="312" fill="#7EE787" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="700">→ Open Proposals III &amp; IV · Leverage Crossover &amp; TTL</text>
+  <text x="468" y="330" fill="#C9D1D9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.9">• H-006/H-001: 5-pair Prompt vs. Schema leverage crossover test</text>
+  <text x="468" y="346" fill="#C9D1D9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.9">• H-020: Mandatory 20-session TTL retires non-winning rules</text>
+  <text x="468" y="370" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.2">EXP-0006, EXP-0011 &amp; EXP-0022 · ref: payload_gate.py</text>
 
   <!-- COLUMN 3: LAW 3 (x=864..1256, w=392, h=330) -->
   <rect x="864" y="66" width="392" height="330" rx="8" fill="#161B22" stroke="#30363D" stroke-width="1.2"/>
@@ -101,12 +101,12 @@
   <text x="888" y="263" fill="#7EE787" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.6" font-weight="700">  → Seeded Rand-Alt Permutation: 5.6% FP (78.3% power)</text>
   <text x="888" y="279" fill="#8B949E" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.5">Both AI proxies &amp; rapid human labels carry non-zero error ε &gt; 0</text>
 
-  <!-- Architectural Law 3 -->
+  <!-- Open Proposal I (Exit) & N-of-1 Protocol -->
   <rect x="878" y="294" width="364" height="90" rx="5" fill="#0F261A" stroke="#238636" stroke-width="1"/>
-  <text x="888" y="312" fill="#7EE787" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.1" font-weight="700">✓ Architectural Consequence &amp; Reference Mechanism</text>
-  <text x="888" y="330" fill="#C9D1D9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10">Separate concise delivery/ verdicts from anchored audit/ logs;</text>
-  <text x="888" y="346" fill="#C9D1D9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10">test reversible harness knobs via seeded alternating pairs.</text>
-  <text x="888" y="370" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.4">Prototype: comprehension_gate.py (exit) &amp; nof1_experiment.py</text>
+  <text x="888" y="312" fill="#7EE787" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="700">→ Open Proposal I (Exit) &amp; N-of-1 Paired Permutation</text>
+  <text x="888" y="330" fill="#C9D1D9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.9">• H-018: Dual-track delivery/ binary brief vs. audit/ [E*] trail</text>
+  <text x="888" y="346" fill="#C9D1D9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.9">• H-014: Seeded alternating pairs guard all reversible trials</text>
+  <text x="888" y="370" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.2">EXP-0020 (-50% repair cascades) · ref: nof1_experiment.py</text>
 
   <!-- ==================== ROW 2: WIND-TUNNEL RESEARCH METHOD (y=412..546, h=134) ==================== -->
   <rect x="24" y="412" width="1232" height="134" rx="8" fill="#161B22" stroke="#30363D" stroke-width="1.2"/>
@@ -116,7 +116,7 @@
   <text x="52" y="467" fill="#79C0FF" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.3" font-weight="700">STAGE I · Falsifiable Claim</text>
   <text x="52" y="485" fill="#C9D1D9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10">Localize earliest edge · fault · mode</text>
   <text x="52" y="501" fill="#C9D1D9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10">and preregister metric + falsifier.</text>
-  <text x="52" y="520" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.2">49 claims · 20 experiment designs</text>
+  <text x="52" y="520" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.2">51 claims · 22 experiment designs</text>
 
   <line x1="316" y1="490" x2="342" y2="490" stroke="#58A6FF" stroke-width="2" marker-end="url(#arr-blue)"/>
 
@@ -140,7 +140,7 @@
   <text x="978" y="467" fill="#E3B341" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.3" font-weight="700">STAGE IV · Falsification Ledger</text>
   <text x="978" y="485" fill="#C9D1D9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10">Verify longitudinal movement; keep</text>
   <text x="978" y="501" fill="#C9D1D9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10">refuted ideas in public register.</text>
-  <text x="978" y="520" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.2">audit.py · 34/34 mapped · F-001..F-008</text>
+  <text x="978" y="520" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.2">audit.py · 35/35 mapped · F-001..F-008</text>
 
   <!-- ==================== ROW 3: GIT-DIFF EMPIRICAL LEDGER (y=562..842, h=280) ==================== -->
 

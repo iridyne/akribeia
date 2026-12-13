@@ -340,3 +340,13 @@ claims = ["D-005", "D-006", "D-012", "D-014"]
 status = "decision"
 evidence = ""
 notes = "Preserves 100% ledger mapping (34/34) and 25/25 stdlib unit tests."
+
+[[change]]
+id = "M-035"
+date = "2026-12-13"
+target = "claims/hypotheses.toml, experiments/experiments.toml, ledger/belief_updates.jsonl, README.md, README.zh-CN.md, docs/program.md, docs/assets/co-evolution-model.svg, pyproject.toml, CITATION.cff, scripts/akribeia.py"
+value = "Foreground forward-looking falsifiable hypothesis proposals (v0.5.2): preregister H-019/EXP-0021 (typed Append vs Halt streaming-intent channels) and H-020/EXP-0022 (20-session TTL Darwinian rule retirement); mark H-006 contested in light of F-008/hashline to frame the paired Prompt-vs-Schema crossover test; elevate Proposals I-IV to Section 2 of README.md/README.zh-CN.md, Row 1 of co-evolution-model.svg, and top of docs/program.md while positioning scripts/ strictly as reproducibility & reference mechanisms."
+claims = ["D-006", "D-008", "D-012", "H-001", "H-006", "H-018", "H-019", "H-020"]
+status = "decision"
+evidence = "EXP-0006, EXP-0011, EXP-0018, EXP-0019, EXP-0020, EXP-0021, EXP-0022"
+notes = "Aligns GitHub repository metadata, Hero SVG, roadmap hierarchy, belief ledger, and bilingual front pages around hypothesis-driven meta-level research rather than CLI packaging."
