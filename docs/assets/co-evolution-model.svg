@@ -140,7 +140,7 @@
   <text x="978" y="467" fill="#E3B341" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.3" font-weight="700">STAGE IV · Falsification Ledger</text>
   <text x="978" y="485" fill="#C9D1D9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10">Verify longitudinal movement; keep</text>
   <text x="978" y="501" fill="#C9D1D9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="10">refuted ideas in public register.</text>
-  <text x="978" y="520" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.2">audit.py · 35/35 mapped · F-001..F-008</text>
+  <text x="978" y="520" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.2">audit.py secret scan · F-001..F-008</text>
 
   <!-- ==================== ROW 3: GIT-DIFF EMPIRICAL LEDGER (y=562..842, h=280) ==================== -->
 

@@ -68,10 +68,10 @@
 
 ## 五、实验复现与最小参考原型（`scripts/`）
 
-仓库内的零依赖 **Python 3.12+ 标准库**脚本（`dependencies = []`）用于一键校验账本完整性、复现统计仿真并演示上述提案的最小参考机制：
+仓库内的零依赖 **Python 3.12+ 标准库**脚本（`dependencies = []`）用于隐私扫描、复现统计仿真并演示上述提案的最小参考机制：
 
 ```bash
-# 运行全部 25 项自检与单元测试（< 0.3s）+ 账本完整性与零隐私扫描（51 条声明，35/35 100% 映射）
+# 运行全部自检与单元测试（< 0.3s）+ 密钥、内网地址、家目录路径扫描
 python3 -m unittest discover -s tests -v
 python3 scripts/akribeia.py audit --selftest && python3 scripts/akribeia.py audit
 

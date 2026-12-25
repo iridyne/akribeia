@@ -21,30 +21,14 @@ import comprehension_gate  # noqa: E402
 import nof1_experiment  # noqa: E402
 import nof1_power  # noqa: E402
 import payload_gate  # noqa: E402
-import report  # noqa: E402
 
 
-class TestAuditAndReport(unittest.TestCase):
-    def test_audit_selftest_passes(self) -> None:
+class TestSecretScan(unittest.TestCase):
+    def test_selftest_passes(self) -> None:
         self.assertEqual(audit.selftest(), 0)
 
-    def test_live_ledgers_pass_audit_and_secret_scan(self) -> None:
-        ledgers = audit.load_ledgers()
-        self.assertEqual(audit.check_ledgers(ledgers), [])
+    def test_repository_has_no_secrets(self) -> None:
         self.assertEqual(audit.scan_secrets(), [])
-
-    def test_report_renders_all_sections(self) -> None:
-        md = report.render()
-        for heading in (
-            "# Ledger",
-            "## Literature claims",
-            "## Local hypotheses",
-            "## Decisions",
-            "## Changes",
-            "## Experiments",
-            "## Incidents",
-        ):
-            self.assertIn(heading, md)
 
 
 class TestPayloadGate(unittest.TestCase):
@@ -169,7 +153,7 @@ class TestCli(unittest.TestCase):
         self.assertEqual(akribeia.main(["--help"]), 0)
         self.assertEqual(
             sorted(akribeia.COMMANDS),
-            ["audit", "contract", "experiment", "gate", "power", "report", "trace"],
+            ["audit", "contract", "experiment", "gate", "power", "trace"],
         )
 
     def test_unknown_command_exits_2(self) -> None:

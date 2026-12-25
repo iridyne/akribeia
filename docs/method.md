@@ -9,7 +9,6 @@
 | Experiment | `experiments/*.toml` | whoever proposes the intervention | preregistration, status change, result |
 | Incident | `incidents/*.toml` | whoever observes the failure | a real failure is localized |
 | Belief update | `ledger/belief_updates.jsonl` | whoever changes a belief | a confidence or status changes, including downgrades |
-| Report | `reports/ledger.md` | `scripts/report.py` | generated, never hand-edited |
 
 The ledgers are the source of truth. Prose documents explain them; they do not override them.
 
@@ -19,7 +18,7 @@ The ledgers are the source of truth. Prose documents explain them; they do not o
 2. **Localize.** For each failed or corrected turn, find the earliest unrecoverable event, assign an edge and a fault side, and label the mode. If the evidence is insufficient, record an `unknown` incident rather than guessing.
 3. **Compare.** Recompute the metrics of every running experiment. Apply its stop rule. A running experiment that has met its sample and missed its falsifier is marked `refuted`.
 4. **Propose.** At most one new intervention per week. It must name the factor it changes, the claim it tests, the metric, the baseline, the sample, and the falsifier. Choose the design before running it: ABAB or a randomized alternating schedule for a reversible change, before/after only as a labeled quasi-experiment.
-5. **Verify.** Run `scripts/audit.py`, regenerate the ledger, and run the narrowest check that exercises the change.
+5. **Verify.** Run `scripts/audit.py` (secret scan) and the narrowest check that exercises the change.
 6. **Publish.** Commit and push to `main` (single maintainer). Never force-push.
 
 The weekly batch is the only place an LLM judge is allowed (D-002). Interactive guardrails stay deterministic.
@@ -68,12 +67,12 @@ evidence = "EXP-0002"
 notes = "..."
 ```
 
-Audit rules:
+Status meanings. The mapping is a record, not a gate: no script validates it or its coverage.
 
-- `justified` must cite at least one `supported` claim.
-- `hypothesis` must cite at least one `H-*` claim with an experiment and a falsifier.
-- `decision` must cite at least one `D-*` claim.
-- `unmapped` is allowed only for a recorded change with no justification yet; it is a debt marker, not a resting state. The audit reports the count.
+- `justified` cites at least one `supported` claim.
+- `hypothesis` cites at least one `H-*` claim with an experiment and a falsifier.
+- `decision` cites at least one `D-*` claim.
+- `unmapped` marks a change with no justification yet.
 
 ## 5. Experiment schema
 
@@ -126,16 +125,15 @@ The `mode` vocabulary is in `docs/taxonomy.md`. The `edge` is the interaction, n
 ```
 session store ──► collect.py (deterministic) ──► data/*.json (local, gitignored)
                                                    │
-weekly.sh ──► report.py (deterministic) ───────────┤
-      └────► omp -p weekly-review.md (batch LLM) ──┴──► ledgers + report + PR
+weekly.sh ──► omp -p weekly-review.md (batch LLM) ─┴──► ledgers
 ```
 
 - `collect.py` runs inside the agent runtime and uses the session query API. It never reads raw session files.
-- `audit.py --selftest` runs a known-good and a known-bad ledger through the validator, so a broken validator cannot pass silently. This is the oracle check borrowed from evaluation harnesses.
+- `audit.py --selftest` feeds known secrets and a clean string through the scanner, so a broken scanner cannot pass silently. This is the oracle check borrowed from evaluation harnesses.
 - Costs and tokens are recorded next to every experiment result; a change that improves a metric at a much higher token cost is not automatically an improvement.
 - `weekly.sh` is the only scheduled entry point. It writes a log under `data/`, and it runs the payload gate (`scripts/delivery-check.sh`) before the reviewer: a rule that is missing from the provider payload aborts the run instead of producing metrics against a harness that is not the configured one.
 - The batch reviewer may edit `claims/`, `experiments/`, `incidents/`, and `mapping/`, and push the result to `main`. It may not force-push, and it may not push while `audit.py` fails.
-- CI runs `audit.py` and `report.py --check` on every push and PR.
+- CI runs `audit.py` and the unit tests on every push and PR.
 
 ## 8. Threats to validity
 
@@ -150,7 +148,7 @@ weekly.sh ──► report.py (deterministic) ───────────�
 
 ## 9. Promotion and rollback
 
-A change is promoted when its experiment clears the falsifier and the audit passes. A change is rolled back when:
+A change is promoted when its experiment clears the falsifier. A change is rolled back when:
 
 - a running experiment shows a regression on its guardrail metric;
 - the change cannot be mapped to a claim after one review cycle;

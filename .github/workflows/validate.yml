@@ -16,12 +16,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Ledger validator self-test
+      - name: Secret scan self-test
         run: python3 scripts/audit.py --selftest
-      - name: Audit ledgers & secret hygiene
+      - name: Secret, private-IP & home-path scan
         run: python3 scripts/audit.py
-      - name: Generated ledger is current
-        run: python3 scripts/report.py --check
       - name: Comprehension gate self-test & fixtures (Entry + Dual-Track Exit)
         run: |
           python3 scripts/comprehension_gate.py --selftest

@@ -27,17 +27,16 @@ Use the experiment template. One variable. A metric with a denominator. A baseli
 
 ### Change the harness
 
-1. Add a `[[change]]` entry to `mapping/omp-changes.toml`.
-2. Map it to claims and an experiment.
-3. Run the checks below.
-4. Commit and push to `main`. The audit and the claim mapping are the review.
+1. Name the claim the change serves in the commit message.
+2. Run the checks below.
+3. Commit and push to `main`.
 
 ## Checks
 
 ```bash
 python3 scripts/audit.py --selftest
 python3 scripts/audit.py
-python3 scripts/report.py --write
+python3 -m unittest discover -s tests
 ```
 
 If a rule or prompt changed, also run the OMP prompt assertion probe in `adapters/omp/README.md` and paste the result into the commit message.
@@ -65,10 +64,9 @@ The repository is public. Do not commit:
 
 A change lands when:
 
-- the audit passes;
-- every change maps to a claim;
+- the secret scan passes;
+- the change names the claim it serves;
 - the experiment design is stated;
-- the ledger is regenerated;
 - the claim status matches the evidence.
 
 Disagreement is welcome. Bring a source or a reproduction.

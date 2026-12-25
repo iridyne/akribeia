@@ -2,7 +2,7 @@
 
 ## What this changes
 
-<!-- One paragraph. Name the claim IDs and change IDs. -->
+<!-- One paragraph. Name the claim IDs. -->
 
 ## Evidence
 
@@ -11,18 +11,10 @@
 - Result / expected result:
 - Falsifier:
 
-## Status
-
-- [ ] `justified` — cites a `supported` claim
-- [ ] `hypothesis` — cites a live `H-*` claim with an experiment and a falsifier
-- [ ] `decision` — cites a `D-*` claim
-- [ ] `unmapped` — debt; explain why it cannot wait for a claim
-
 ## Verification
 
-- [ ] `python3 scripts/audit.py --selftest`
-- [ ] `python3 scripts/audit.py`
-- [ ] `python3 scripts/report.py --write` and committed the ledger
+- [ ] `python3 scripts/audit.py --selftest` and `python3 scripts/audit.py`
+- [ ] `python3 -m unittest discover -s tests`
 - [ ] OMP prompt assertion probe, if a rule changed
 - [ ] No secrets, raw prompts, private hosts, or home paths
 

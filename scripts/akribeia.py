@@ -7,7 +7,6 @@
     akribeia experiment {schedule,analyze} ... | --selftest
     akribeia power      [--seed 42] [--trials 1000] [--markdown]
     akribeia audit      [--selftest]
-    akribeia report     [--write | --check]
 
 Every subcommand delegates to the module that owns the logic and forwards its
 exit code, so CI can use either this entry point or the script directly.
@@ -34,8 +33,7 @@ COMMANDS: dict[str, tuple[str, str]] = {
         "generate seeded alternating schedules and evaluate paired permutation tests",
     ),
     "power": ("nof1_power", "N-of-1 autocorrelation and statistical power simulator"),
-    "audit": ("audit", "validate ledgers, cross-references, and secret/path hygiene"),
-    "report": ("report", "render or check reports/ledger.md"),
+    "audit": ("audit", "scan for secrets, private IPs, and home paths"),
 }
 
 

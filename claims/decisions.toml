@@ -132,10 +132,10 @@ notes = "A gate that needs an install step before it can check a payload has alr
 
 [[claim]]
 id = "D-014"
-statement = "One maintainer, one branch: changes commit and push directly to main. Force-push stays forbidden, and a failing audit or an unmapped change blocks the push."
+statement = "One maintainer, one branch: changes commit and push directly to main. Force-push stays forbidden, and a failing secret scan blocks the push."
 status = "supported"
 confidence = "high"
 source = "owner decision (2026-11-25)"
 url = ""
 scope = "this repository"
-notes = "Supersedes D-004's PR requirement. The audit and the claim mapping are the review; the ledger keeps every rollback. Multiple maintainers would bring the PR gate back."
+notes = "Supersedes D-004's PR requirement. 2026-12-25: the owner removed the ledger validator, the generated ledger, and the mapping-coverage gate as bookkeeping overhead; the secret scan (D-005) is the only automated gate. Multiple maintainers would bring the PR gate back."

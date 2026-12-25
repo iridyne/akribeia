@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Weekly Akribeia loop: deterministic audit/report, delivery gate, then one batch reviewer pass.
+# Weekly Akribeia loop: secret scan, delivery gate, then one batch reviewer pass.
 set -euo pipefail
 
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -15,7 +15,6 @@ LOG="data/weekly-$STAMP.log"
   echo "== Akribeia weekly $STAMP =="
   python3 scripts/audit.py --selftest
   python3 scripts/audit.py
-  python3 scripts/report.py --write
 
   # A rule that is not in the payload makes this week's metrics meaningless.
   if ! ./scripts/delivery-check.sh; then
@@ -32,6 +31,5 @@ LOG="data/weekly-$STAMP.log"
     --no-session --no-title --cwd "$REPO"
 
   python3 scripts/audit.py
-  python3 scripts/report.py --write
   echo "== done =="
 } 2>&1 | tee "$LOG"

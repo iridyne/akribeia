@@ -68,10 +68,10 @@ All measurements, negative results, and confounds are published in [`reports/`](
 
 ## 5. Artifact Reproducibility & Reference Prototypes (`scripts/`)
 
-Every ledger invariant, statistical simulation, and proposed control primitive is accompanied by a zero-dependency **Python 3.12+ standard-library** script (`dependencies = []`) for immediate verification:
+Every statistical simulation and proposed control primitive is accompanied by a zero-dependency **Python 3.12+ standard-library** script (`dependencies = []`) for immediate verification:
 
 ```bash
-# Run all 25 oracle & unit tests (< 0.3s) + fail-closed ledger audit (51 claims, 35/35 mapped 100%)
+# Run the oracle & unit tests (< 0.3s) + secret, private-IP & home-path scan
 python3 -m unittest discover -s tests -v
 python3 scripts/akribeia.py audit --selftest && python3 scripts/akribeia.py audit
 

@@ -56,9 +56,9 @@ Status is **done** (verifiable in `reports/` and `ledger/` now), **in progress**
 
 ### Reference Prototype & Reproducibility Instrumentation (`scripts/`)
 
-Code in this repository exists strictly to make the ledger auditable and the hypotheses testable with **zero runtime dependencies (`dependencies = []`)**:
+Code in this repository exists strictly to make the hypotheses testable and the public repository safe, with **zero runtime dependencies (`dependencies = []`)**:
 
-- **Machine-checked ledger & hygiene gate** (`audit.py`, `report.py`): `--selftest` oracle check, `100%` claim mapping, and automatic secret/home-path scanning across code, docs, and `.svg` diagrams — **done**.
+- **Hygiene gate** (`audit.py`): `--selftest` oracle check and automatic secret, private-IP, and home-path scanning across code, docs, and `.svg` diagrams — **done**. The ledger validator and the generated ledger (`report.py`) were removed on 2026-12-25 as bookkeeping overhead.
 - **Provider-agnostic wire-payload reference gate** (`payload_gate.py`): `Anthropic` / `OpenAI` / `OMP` JSON normalization, `requires_witness` anti-vacuous enforcement, cache `SHA-256` drift, and MCP `tool_budget` caps — **done** (optional local HTTP wire-capture proxy and skill lazy-load check remain open extensions).
 - **Entry & dual-track exit comprehension reference gate** (`comprehension_gate.py`): mechanical reference implementation for `H-018` (`--mode entry` and `--mode exit`) — **done**.
 - **Privacy-safe multi-runtime trace adapters** (`analyze_traces.py`): read-only `OMP`, `Claude Code`, and `OpenAI Codex CLI` JSONL parsers — **done**.

@@ -62,7 +62,7 @@ The review changed five things:
 1. **Experiment design.** Reversible interventions get an ABAB or randomized alternating schedule with a preregistered seed. Before/after is labeled quasi-experimental.
 2. **Judge calibration.** The weekly reviewer's labels are calibrated against human labels on a sample. Agreement is reported; an uncalibrated judge cannot promote a claim.
 3. **Belief updates.** A chronological `ledger/belief_updates.jsonl` records changes in confidence, including downgrades. Claims are the current state; belief updates are the history.
-4. **Oracle checks.** `audit.py --selftest` feeds a known-good and a known-bad ledger through the validator, so a broken validator cannot pass silently.
+4. **Oracle checks.** `audit.py --selftest` feeds known secrets and a clean string through the scanner, so a broken scanner cannot pass silently.
 5. **Tooling restraint.** No MLflow, W&B, LangSmith, or hosted eval platform in v1. They solve multi-user scale and add data movement; the current bottleneck is evidence quality, not storage.
 
 ## 7. Links

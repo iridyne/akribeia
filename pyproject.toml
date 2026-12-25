@@ -23,4 +23,4 @@ akribeia = "akribeia:main"
 
 [tool.setuptools]
 package-dir = { "" = "scripts" }
-py-modules = ["akribeia", "audit", "report", "payload_gate", "comprehension_gate", "analyze_traces", "nof1_experiment", "nof1_power"]
+py-modules = ["akribeia", "audit", "payload_gate", "comprehension_gate", "analyze_traces", "nof1_experiment", "nof1_power"]
