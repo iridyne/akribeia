@@ -2,7 +2,7 @@
 
 **You looked away while the agent worked. Can you still pick up where you left off?**
 
-[中文首页](README.zh-CN.md)
+[中文首页](README.zh-CN.md) · [Project decisions and current plan](Decision.md) · [Research origins and references](Reference/README.md) (Chinese)
 
 Akribeia is a one-person research project about staying able to understand and steer a project while an AI agent works on it. Try the three approaches on separate tasks.
 

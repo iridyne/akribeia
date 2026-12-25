@@ -2,7 +2,7 @@
 
 **AI 连续做了许多步，我没有一直盯着。现在换我，还能从原来的地方接着改吗？**
 
-English: [README.md](README.md)
+English: [README.md](README.md) · [项目决策与当前计划](Decision.md) · [研究来路与参考资料](Reference/README.md)
 
 这是一个人的研究项目，探索人和 AI 共建时，怎样不靠追读每一段输出，仍能理解项目、改变方向。下面三项研究各自独立，一次任务只试一种。
 
