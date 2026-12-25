@@ -83,3 +83,27 @@ earliest_unrecoverable = "scripts/delivery-check.sh matched 'Failed to load exte
 intervention = ["M-031"]
 evidence = "Scheduled Monday 09:00 run on 2026-12-07 printed delivery: extension failed to load alongside 10/10 ASSERT ...=true lines and halted weekly metrics as designed, without logging the offending module basename."
 notes = "Resolved via M-031 (2026-12-12): scripts/delivery-check.sh now emits path-redacted <ext>/basename lines whenever an extension load error occurs, preserving D-005 home-path hygiene while pinpointing the broken module."
+
+[[incident]]
+id = "INC-0008"
+date = "2026-12-14"
+title = "Preregistered turns-per-user guardrail has no estimator, and pooled and per-session medians disagree in sign"
+edge = "model-grader"
+fault = "grader"
+mode = "verification failure"
+earliest_unrecoverable = "EXP-0001's falsifier named 'turns per user message' without fixing an estimator, so the guardrail can only be computed after the fact; the two natural estimators disagree in sign, and no downstream step can decide the stop rule from the record."
+intervention = []
+evidence = "scripts/analyze_traces.py over the local OMP store: pre-reset 2026-10-21..2026-11-19 (N=392) vs post-reset 2026-11-27..2026-12-13 (N=28). Pooled assistant turns per user turn 6.69 -> 11.11 (+66.1%); per-session median 10.88 -> 7.73 (-28.9%); per-session mean 14.78 -> 11.34 (-23.3%). Premature endings 8/392 -> 0/28."
+notes = "Repair proposal: fix the primary estimator in the experiment record before the next evaluation and report the other estimator as a sensitivity check. This is a measurement-definition defect, not an observed model behavior; no incident is claimed for the recovered policy refusals in the same window."
+
+[[incident]]
+id = "INC-0009"
+date = "2026-12-21"
+title = "EXP-0014's primary rule-adherence metric has no operational estimator, so the experiment stopped without a verdict"
+edge = "model-grader"
+fault = "grader"
+mode = "verification failure"
+earliest_unrecoverable = "EXP-0014 preregistered rule_adherence_rate as a metric but no deterministic trace or payload assertion operationalized adherence, so when the 30-session stop rule fired the falsifier's first disjunct could not be evaluated."
+intervention = []
+evidence = "Post-reset 2026-11-27..12-20 (N=60) EXP-0014 recomputation: pooled prompt-cache hit rate 94.57% (517.1M prompt tokens) vs 90.11% baseline, delivery probe 10/10 assertions true, but rule_adherence_rate was never computed because no estimator exists in the ledger or scripts."
+notes = "Repair proposal: preregister a deterministic adherence operationalization (for example a payload-asserted decision-point check or a human-labeled adherence sample) before creating another adherence experiment. This mirrors INC-0008 and is a measurement-definition defect, not an observed model behavior."

@@ -10,19 +10,19 @@ scope = "single-user OMP sessions, DeepSeek-class model"
 experiment = "EXP-0001"
 metric = "premature_endings_per_100"
 falsifier = "No >=25% relative reduction after 20 sessions, or a >=20% increase in turns per user message."
-notes = "The rule is delivered to main and subagents by APPEND-SYSTEM-one-shot.md and repeated in RULES.md section 4."
+notes = "The rule is delivered to main and subagents by APPEND-SYSTEM-one-shot.md and repeated in RULES.md section 4. EXP-0001 stopped on 2026-12-14 without promotion: the before/after window was bundled (D-008) and the turns-per-user guardrail had no preregistered estimator (INC-0008); EXP-0011 decides."
 
 [[claim]]
 id = "H-002"
 statement = "An explicit permission-escalation path for root-only reads reduces eval file-read violations more than a prohibition alone."
-status = "hypothesis"
+status = "supported"
 confidence = "low"
 source = "local"
 scope = "remote diagnostics over SSH"
 experiment = "EXP-0002"
 metric = "eval_file_reads_per_100"
 falsifier = "No >=25% relative reduction after 20 sessions, or the same violation recurs with a sanctioned path available."
-notes = "A prohibition without a legitimate alternative is a harness gap, not a model defect."
+notes = "A prohibition without a legitimate alternative is a harness gap, not a model defect. EXP-0002 reached its extended 40-session sample on 2026-12-21 (60 post-reset sessions, 2026-11-27..12-20): 80/420 eval calls include file reads or listings (19.05/100) vs 1,049/3,815 (27.50/100) pre-reset (-30.7% relative), with 0 root-only targets. Promoted to supported at low confidence because the preregistered proxy also counts legitimate in-project reads and the pre-reset root-only baseline was one event."
 
 [[claim]]
 id = "H-003"
@@ -142,7 +142,7 @@ scope = "OMP system-prompt replacement"
 experiment = "EXP-0014"
 metric = "rule_adherence_rate, prompt_cache_hit_rate"
 falsifier = "Adherence shows no improvement, or cache hit rate drops by more than 10 points."
-notes = "The reminder asked the model to apply edits to text it also had to locate; the direct edit removes that step."
+notes = "The reminder asked the model to apply edits to text it also had to locate; the direct edit removes that step. EXP-0014 stopped on 2026-12-21 at 60 post-reset sessions without promotion or refutation: cache-hit guardrail passed (94.57% vs 90.11%) but rule_adherence_rate had no operational estimator (INC-0009); H-012 stays a hypothesis."
 
 [[claim]]
 id = "H-013"
