@@ -1,43 +1,54 @@
 # Akribeia
 
-**AI changes code faster than a person can follow. When you did not write the code, how do you keep your theory of the project?**
+**You looked away while the agent worked. Can you still pick up where you left off?**
 
-A theory is your hold on a program: you can use it to explain and change the program, not just remember its code (Naur 1985).
+[中文首页](README.zh-CN.md) · **[研究长文：AI 改完以后，我还能接着改吗？](next-move.zh-CN.md)**
 
-This repository is a one-person, theory-level research prototype. It contains a theory, an experiment that can refute it, and a skill to run the experiment.
+Akribeia is a one-person research project about staying able to understand and steer a project while an AI agent works on it. The two experiments below run independently.
 
-中文：[README.zh-CN.md](README.zh-CN.md) (primary; the detailed theory is in Chinese: [theory.zh-CN.md](theory.zh-CN.md))
+The article starts with a rewrite of this repository. It then compares three ways to select the same 78 records. Change one filter and one version misses 204 records. The counts are reproducible. We do not yet know whether the intervention helps a person understand the project.
 
-## Theory
+## During the work: keep a move open
 
-Peter Naur, *Programming as Theory Building* (1985), makes two points. To understand a program is to have its theory. A theory cannot be rebuilt from documentation alone. When AI writes the code, the person receives only a diff, a summary, and docs. Two claims follow:
+Tell the agent one change you still want to make yourself. It tries that move on the original and on the candidate before choosing an implementation. It ships today's change **without applying the rehearsal**.
 
-1. If you only read the AI's delivery summary, your theory of the project goes stale.
-2. If you predict the change before you see the answer, your theory stays fresher.
+From this checkout, load the [skill](skill/keep-move/SKILL.md) for one OMP run:
 
-## Prototype: theory-check
+```sh
+omp --no-session --skill ./skill/keep-move -p '留一步，演示换类别。今天只看 A。'
+```
+
+Replace `换类别` (switch categories) with `排除整份文件` (exclude entire files). Compare what you get to take away. [Try the next change without the agent](next-move.zh-CN.md#亲手试一次), or reproduce the comparisons with Python 3 alone:
+
+```sh
+python3 skill/keep-move/replay.py
+```
+
+For real work, pass the absolute path of `skill/keep-move` to `omp --skill` and say “留一步” followed by the move to preserve. In a [mid-task comparison](next-move.zh-CN.md#在任务中途补充一个条件), OMP revised its recommendation both with and without the skill. This is an instruction, not an enforcement hook. Do not combine it with the delivery experiment in the same task.
+
+## At delivery: predict before seeing the answer
+
+The [preregistered study](theory.zh-CN.md) asks whether predicting a change before reading the agent's summary helps more than reading the summary alone. The [study skill](skill/theory-check/SKILL.md) does not change how the agent works during the task.
 
 1. At the start of a task, tell the agent "这次用 theory-check" ("use theory-check this time"). It first quizzes you with 3 questions on the previous change. That score is the data for both claims.
 2. The agent does the task as usual.
 3. At delivery, the change is randomly assigned. Arm A shows the summary at once. Arm B asks 3 questions first, then shows the answers and the summary.
 4. Say "汇总" ("summary") to see the results.
 
-Each question maps to one of Naur's three abilities: what happens now, why it was built this way, and where the next change would go.
+The questions operationalize three abilities described by Peter Naur in *Programming as Theory Building* (1985): relating the program to the world, explaining its design, and responding to a new request for change.
 
 Install:
 
 - Claude Code: `ln -s "$(pwd)/skill/theory-check" ~/.claude/skills/theory-check`
-- OMP: add the absolute path of this repository's `skill` directory to `skills.customDirectories` in `config.yml`.
+- OMP: run `omp --skill ./skill/theory-check` from this checkout for one session.
 
 The log is `~/.local/share/akribeia/theory-check.jsonl`, outside every repository.
 
-## Status
-
-Preregistered on 2026-12-25. Data collection has started. The claims are judged after at least 20 tasks (10 pairs).
+Preregistered on 2026-12-25. The decision requires at least 10 complete pairs with delayed scores. Rehearsals from the other prototype do not count.
 
 ## Previous version
 
-The previous version tuned the AI side and learned two things. A rule written for the AI cannot govern what happens before the AI reads it. Changing a tool's interface works better than changing the prompt. Then the bottleneck turned out to be on the human side: the ledger was complete, and the maintainer still could not say what the project was doing. All of it is preserved under the tag [`v0-archive`](https://github.com/iridyne/akribeia/tree/v0-archive).
+The earlier project kept a detailed ledger. Its maintainer still struggled to explain what the project was doing. The original work is preserved in [`v0-archive`](https://github.com/iridyne/akribeia/tree/v0-archive). See [what held up and what did not](theory.zh-CN.md#7-上一版留下的).
 
 ## License
 

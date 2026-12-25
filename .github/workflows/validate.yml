@@ -20,3 +20,5 @@ jobs:
         run: python3 scripts/audit.py --selftest
       - name: Secret, private-IP & home-path scan
         run: python3 scripts/audit.py
+      - name: Reproduce the article's comparisons and counterexamples
+        run: python3 skill/keep-move/replay.py

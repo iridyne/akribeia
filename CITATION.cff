@@ -9,4 +9,4 @@ repository-code: "https://github.com/iridyne/akribeia"
 url: "https://github.com/iridyne/akribeia"
 authors:
   - name: "Iridyne"
-abstract: "A one-person, theory-level research prototype. Following Naur (1985), it holds that understanding a program means having its theory, and that a theory cannot be rebuilt from documentation alone. It claims that reading only an AI's delivery summary leaves the maintainer's theory stale, and that predicting a change before seeing it keeps the theory fresher. It tests both claims with a preregistered, pair-randomized N-of-1 experiment, run through a predict-then-reveal agent skill."
+abstract: "A one-person study of how a maintainer can keep understanding and steering a project while an AI agent works. The research article compares implementations that agree on today's result but differ on a later edit. One prototype rehearses an edit the maintainer wants to make, without shipping that edit. A separate preregistered experiment compares predicting a change at delivery with reading the agent's summary alone."
