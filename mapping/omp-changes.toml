@@ -350,3 +350,23 @@ claims = ["D-006", "D-008", "D-012", "H-001", "H-006", "H-018", "H-019", "H-020"
 status = "decision"
 evidence = "EXP-0006, EXP-0011, EXP-0018, EXP-0019, EXP-0020, EXP-0021, EXP-0022"
 notes = "Aligns GitHub repository metadata, Hero SVG, roadmap hierarchy, belief ledger, and bilingual front pages around hypothesis-driven meta-level research rather than CLI packaging."
+
+[[change]]
+id = "M-036"
+date = "2026-12-25"
+target = "docs/core-questions.zh-CN.md"
+value = "Add a one-page Chinese reader overview of the three core research questions (harness composition, human-agent interaction, evaluation method), their current evidence, and a docs map; no claim, experiment, or runtime change."
+claims = ["D-005", "D-012"]
+status = "decision"
+evidence = ""
+notes = "Orientation only; every figure links back to its source doc or report."
+
+[[change]]
+id = "M-037"
+date = "2026-12-25"
+target = "research/harness-evolution/"
+value = "Add an evidence-first research dossier on harness evolution (62 external sources, 14 owner-verified): harness jobs (economy, guarantee, human coupling), a five-check correctness criterion, and a correction-driven evolution loop mapped onto existing hypotheses; no claim, experiment, or runtime change."
+claims = ["D-005", "D-012", "H-006", "H-018", "H-019", "H-020"]
+status = "decision"
+evidence = ""
+notes = "External evidence (arXiv 2612.36092) suggests requirements surface mid-run rather than at entry, which bears on H-018; recorded as design input only, no status change."
