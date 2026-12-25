@@ -2,13 +2,29 @@
 
 **You looked away while the agent worked. Can you still pick up where you left off?**
 
-[中文首页](README.zh-CN.md) · **[研究长文：AI 改完以后，我还能接着改吗？](next-move.zh-CN.md)**
+[中文首页](README.zh-CN.md)
 
-Akribeia is a one-person research project about staying able to understand and steer a project while an AI agent works on it. The two experiments below run independently.
+Akribeia is a one-person research project about staying able to understand and steer a project while an AI agent works on it. Try the three approaches on separate tasks.
 
-The article starts with a rewrite of this repository. It then compares three ways to select the same 78 records. Change one filter and one version misses 204 records. The counts are reproducible. We do not yet know whether the intervention helps a person understand the project.
+## During the work: can I still use the same judgment?
+
+[What can I still safely ignore as the project changes?](distinctions.zh-CN.md) (Chinese). Two open invoices show the same rate today. After a rate change, only one should move. Does the agent need to fix its implementation, or do I need to check one more fact? The agent must show why the distinction matters before asking me to change my rule. [Try it without installing anything](distinctions.zh-CN.md#不安装也能试一次). Whether this helps people handle unfamiliar changes independently remains untested.
+
+From this checkout, try the [interactive prototype](skill/distinctions/SKILL.md) on fictional invoices:
+
+```sh
+omp --no-session --skill ./skill/distinctions
+```
+
+> 用计费例子演示，先按旧的调价约定处理，再加入合同固定价；我还要能自己判断调价会影响谁。
+
+When the agent asks how to identify a fixed price, give it your rule and check what changes. This is an instruction, not an enforcement hook.
 
 ## During the work: keep a move open
+
+[Can I still make the next change myself?](next-move.zh-CN.md) (Chinese).
+
+The article starts with a rewrite of this repository. It then compares three ways to select the same 78 records. Change one filter and one version misses 204 records. The counts are reproducible. We do not yet know whether the intervention helps a person understand the project.
 
 Tell the agent one change you still want to make yourself. It tries that move on the original and on the candidate before choosing an implementation. It ships today's change **without applying the rehearsal**.
 
@@ -44,7 +60,7 @@ Install:
 
 The log is `~/.local/share/akribeia/theory-check.jsonl`, outside every repository.
 
-Preregistered on 2026-12-25. The decision requires at least 10 complete pairs with delayed scores. Rehearsals from the other prototype do not count.
+Preregistered on 2026-12-25. The decision requires at least 10 complete pairs with delayed scores. Neither of the other studies contributes scores.
 
 ## Previous version
 
