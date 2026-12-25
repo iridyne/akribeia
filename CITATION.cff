@@ -1,12 +1,12 @@
 cff-version: 1.2.0
-title: "Akribeia — Why Benchmark-Era Agent Harness Assumptions Collapse in Real Longitudinal Human–AI Collaboration"
-message: "If you cite this empirical study, falsification ledger, or reference prototype, please use the metadata below."
+title: "Akribeia — Keeping your theory of a codebase when AI writes the code"
+message: "If you cite this work, please use the metadata below."
 type: software
-version: "0.5.2"
-date-released: "2026-12-13"
+version: "0.6.0"
+date-released: "2026-12-25"
 license: MIT
 repository-code: "https://github.com/iridyne/akribeia"
 url: "https://github.com/iridyne/akribeia"
 authors:
   - name: "Iridyne"
-abstract: "Akribeia is an empirical trace study, machine-checked falsification ledger, and zero-dependency Python 3.12+ reference prototype across 1,104 real coding and research sessions (131,687 tool calls, 24.58B prompt tokens), establishing three empirical findings where closed-exam agent benchmark assumptions collapse in open-world human-AI collaboration and preregistering four falsifiable architectural hypotheses for longitudinal co-evolution."
+abstract: "A one-person, theory-level research prototype. Following Naur (1985), it holds that understanding a program means having its theory, and that a theory cannot be rebuilt from documentation alone. It claims that reading only an AI's delivery summary leaves the maintainer's theory stale, and that predicting a change before seeing it keeps the theory fresher. It tests both claims with a preregistered, pair-randomized N-of-1 experiment, run through a predict-then-reveal agent skill."

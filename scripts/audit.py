@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Secret, private-IP, and home-path scan for this public repository (D-005).
+"""Secret, private-IP, and home-path scan for this public repository.
 
 Standard library only. Exit code 1 on any hit.
 
@@ -9,29 +9,12 @@ Standard library only. Exit code 1 on any hit.
 
 from __future__ import annotations
 
-import os
 import re
 import sys
 from pathlib import Path
 
 
-def resolve_root() -> Path:
-    """Repo root: AKRIBEIA_ROOT, else the nearest ancestor of cwd holding claims/.
-
-    Needed because an installed console script lives in site-packages, where the
-    repository is not; the scan belongs to whichever checkout you are standing in.
-    """
-    override = os.environ.get("AKRIBEIA_ROOT", "").strip()
-    if override:
-        return Path(override).expanduser().resolve()
-    here = Path(__file__).resolve().parent
-    for candidate in (here.parent, Path.cwd(), *Path.cwd().parents):
-        if (candidate / "claims").is_dir():
-            return candidate
-    return here.parent
-
-
-ROOT = resolve_root()
+ROOT = Path(__file__).resolve().parent.parent
 
 SECRET_PATTERNS = [
     (re.compile(r"sk-[A-Za-z0-9]{20,}"), "API key"),

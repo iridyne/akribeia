@@ -1,16 +1,9 @@
 # Repository rules for agents
 
-This repository is an evidence ledger, not a chat log. Before editing:
+This repository is a small, theory-level research prototype. Read `README.zh-CN.md` and `theory.zh-CN.md` before editing.
 
-1. Read `docs/method.md`, `docs/taxonomy.md`, and `docs/prior-art.md`.
-2. Name the claim a harness change serves in the commit message. No mapping entry is required.
-3. Never invent a citation, a version number, a benchmark score, or a DOI. If you did not read the source, it is a hypothesis.
-4. Do not promote a claim to `supported` from a single session or an uncalibrated judge.
-5. One variable per experiment. Bundles are exploratory and cannot promote a claim.
-6. Run `python3 scripts/audit.py` (secret scan) before you finish.
-7. Inspect files with `read`, `grep`, and `glob`. Do not use shell `cat`/`grep`/`sed` for file inspection.
-8. Never commit secrets, raw prompts, private hosts, or home paths.
-9. This repository has a single maintainer: commit and push directly to `main`. Force-push is still forbidden. No PR is required.
-10. If a rule change is part of the work, run the OMP prompt assertion probe and paste the output.
-
-The goal is not a clean story. The goal is a record that survives a hostile reviewer.
+1. Write only claims the maintainer can source: a page in a cited paper, a file in the `v0-archive` tag, or a log. If you cannot point to the source, do not write the claim.
+2. Never invent a citation, a page number, a version, or a score. If you did not read the source, label the claim unverified.
+3. Do not change the two claims or their failure criteria in `theory.zh-CN.md`. Record any change in its revision log, with the date and the reason.
+4. Never commit raw logs, prompts, private hosts, home paths, or secrets. Run `python3 scripts/audit.py` before you finish.
+5. This repository has a single maintainer: commit and push directly to `main`. Force-push is forbidden.
